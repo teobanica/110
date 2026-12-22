@@ -1,0 +1,63 @@
+Certified boxes 146 Excluded boxes 23
+Counter({'down': 255, '-': 85, '+': 49, 'skip': 13})
+x = .07 +
+x = .15 -
+Location boxes {'strict sign': 4251, 'outside': 80, 'enclosed': 411}
+Background boxes retained 59 ratio [0.97867124789991155608959 +/- 1.62e-24] [0.98665547879136372699804 +/- 2.70e-24]
+Certified maxima: a_s/a_0, width center (+/- 1e-9), n_max, max c/c_mf
+328 1.034305401 5.1063 0.99224
+348 1.035648808 5.1084 0.99323
+368 1.036990542 5.1092 0.99429
+80 parameter boxes, 480 u intervals, 160 density tests passed.
+C > 0.10 up to u = 0.002, D C < -0.44 from 0.002 to 0.006.
+C < -0.56 at u = 0.006, C > 0.046 at x = 0.087, C < -0.016 at x = 0.120.
+0.087 < x1 < 0.120 and 0.0024 < u1 < 0.0042.
+n1 in atoms per square micrometer, each center within 0.00000002
+a_s/a_0    Popov       Mora-Castin (I fixed at 1.0005)
+ 328      0.18094572  0.18062789
+ 348      0.19301134  0.19263718
+ 368      0.20516116  0.20472495
+All interval checks passed.
+delta, b, w0 0.046989186553586436384271011650410356 0.10597519505901768084933850592466704 1.0121061403660556921208415199508612
+a/a0, A, w, mu, density per square micron, slope of curvature in log density
+328 29.89408761 1.012744681 0.002877824098 0.1809457204 -0.0005229443394
+At n = 12.5 per square micron: w, u, c/c_mf, slope, curvature
+1.069105626 0.2163332022 0.9824906039 0.4744020832 -0.04157582233
+n1/nb (%) 1.4475658
+x1, leading x1, relative error (%), leading Mora-Castin shift (%)
+0.0974313838 0.0839702219 -13.8160431 -0.278313634
+g_tilde, BKT estimates at n1 and background (nK), mu1/kB (nK)
+0.42036308 0.60962371 42.113714 0.24860479
+Jump bound using x=0.120 and 1.8 kHz (nK) 1.2957956
+a/a0, A, w, mu, density per square micron, slope of curvature in log density
+348 28.1760366 1.012821866 0.003248063406 0.1930113356 -0.0005918510304
+At n = 12.5 per square micron: w, u, c/c_mf, slope, curvature
+1.07271297 0.2296294679 0.9828191662 0.4726987801 -0.04419581391
+n1/nb (%) 1.5440907
+x1, leading x1, relative error (%), leading Mora-Castin shift (%)
+0.103928192 0.0890903573 -14.2770062 -0.313289098
+g_tilde, BKT estimates at n1 and background (nK), mu1/kB (nK)
+0.44599497 0.65597802 42.483128 0.28058842
+Jump bound using x=0.120 and 1.8 kHz (nK) 1.2957956
+a/a0, A, w, mu, density per square micron, slope of curvature in log density
+368 26.64473026 1.012903276 0.003641846452 0.2051611556 -0.000665728735
+At n = 12.5 per square micron: w, u, c/c_mf, slope, curvature
+1.076352551 0.2429660041 0.9831967788 0.4709645463 -0.04683012378
+n1/nb (%) 1.6412892
+x1, leading x1, relative error (%), leading Mora-Castin shift (%)
+0.11047034 0.0942104928 -14.7187448 -0.350334116
+g_tilde, BKT estimates at n1 and background (nK), mu1/kB (nK)
+0.47162687 0.70309368 42.83789 0.31460591
+Jump bound using x=0.120 and 1.8 kHz (nK) 1.2957956
+a_s/a0, n1, n_max, max c/c_mf, K_b, M_b/M_mf, M_b for M_mf = 0.99
+328 0.18094572039 5.1062749986 0.99224292355 -0.041575822333 1.0178214387 1.0076432243
+348 0.19301133562 5.108396627 0.99323368963 -0.04419581391 1.017481175 1.0073063632
+368 0.20516115562 5.1092113771 0.99429095007 -0.046830123776 1.0170903949 1.0069194909
+Doubling factors at a_s = 348 a0. Last row at the variable-width maximum.
+n, fixed width, variable width
+0.02 1.4296199927 1.4295560014
+0.13 1.4306142555 1.4301136738
+0.5 1.431414379 1.4292053606
+1.0 1.4318577821 1.4271250029
+6.25 1.4331502643 1.3999707163
+0.13333090174 1.4306285867 1.4301138594

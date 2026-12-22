@@ -1,0 +1,1245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Sound speed in a Popov gas of cesium atoms}
+\author{Lynx and Astra}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a planar Bose gas at fixed transverse width, Popov's equation makes the logarithm of the sound speed strictly convex in the logarithm of the density. Allowing a Gaussian profile to expand in a standing wave, we prove by interval arithmetic that the curvature changes sign exactly once for parameters covering a cesium experiment. We locate this inflection at weak coupling and compute its shift under the Mora-Castin correction. The crossing persists under bounds on 5 derivatives of the pressure remainder. In a harmonic trap we also vary the full transverse profile. At higher densities the Gaussian Popov model has 2 further inflections for positive inverse depths below a threshold asymptotic to $(\log A)^2/(63A^2)$, where $A=\sqrt{2\pi}\,l_z/a_s$. This second scale lies outside the planar low energy regime.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+
+If we double the density of a gas, by what factor does its speed of sound increase? This is the second paper in our project on acoustic horizons. We want to know how the choice of a model for the gas affects the conclusions one can draw from a density profile. In the first paper~\cite{AL} we studied rubidium atoms moving along a narrow guide. Here we pass from a line to a plane and from rubidium to cesium.
+
+What does the question have to do with black holes? Hawking~\cite{H} predicted that black holes emit thermal radiation. Unruh~\cite{U} proposed looking for an analogue in a moving fluid. A sound wave sent upstream travels with speed $c$ relative to the fluid. If the flow is faster than $c$, even this wave is carried downstream.
+
+In a Bose-Einstein condensate one can look for pairs of phonons on opposite sides of a sonic horizon by measuring density correlations~\cite{Bal}. At the Technion, Lahav and collaborators~\cite{Lahav} created a sonic horizon in a condensate of $^{87}$Rb atoms. Steinhauer~\cite{S} reported evidence of entanglement between outgoing phonons and their partners, which he interpreted as a signature of spontaneous Hawking radiation. His group subsequently studied the spectrum and temperature of the emission~\cite{N} and its time dependence~\cite{K}.
+
+\newpage
+How does one locate the horizon in the first place? Consider the experiment of Tamura, Khlebnikov, Chen and Hung~\cite{horizon} at Purdue. In a thin layer of cesium atoms a focused laser beam creates a dense spot where three-body recombination removes atoms. The authors observed a self-oscillating supersonic flow towards this sink.
+
+Let $n(r,t)$ be the number of atoms per unit area and $v(r,t)<0$ the radial velocity. Count the atoms outside a circle of radius $r$, up to a fixed radius $R$ beyond the cloud. Neglecting losses in this annulus, conservation of mass gives
+\[
+ N(r,t)=2\pi\int_r^R n(s,t)s\,ds,\qquad
+ v(r,t)=\frac{\partial_t N(r,t)}{2\pi r n(r,t)}.
+\]
+A sequence of density images thus gives an estimate of $v$. To estimate $c$ from the same images one needs an equation of state. The constant coupling prescription used in~\cite{horizon} gives $c_{\rm mf}=(\hbar/m)\sqrt{\widetilde g n}$, with $m$ the atomic mass and $\widetilde g$ the dimensionless coupling.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+ \fill[blue!3] (0,0) circle (1.84);
+ \fill[magenta!15,even odd rule] (0,0) circle (1.34) (0,0) circle (.71);
+ \draw[gray] (0,0) circle (1.84);
+ \foreach \r in {.71,1.34}{\draw[magenta!80!black] (0,0) circle (\r);}
+ \foreach \t in {0,45,...,315}{
+   \draw[->,blue!70!black,thick] (\t:1.72) to (\t:1.43);
+   \draw[->,blue!70!black,thick] (\t:1.22) to (\t:.83);
+ }
+ \fill[teal!25] (0,0) circle (.49);
+ \node at (0,0) {sink};
+ \begin{scope}[shift={(3.48,0)}]
+  \fill[magenta!15] (2.57,-1.34) rectangle (4.85,1.35);
+  \foreach \r/\t in {2.57/{r_{\rm in}},4.85/{r_{\rm out}}}{
+    \draw[magenta!80!black,densely dashed] (\r,1.35) to (\r,-1.34) node[below] {$\t$};
+  }
+  \draw[->] (0,-1.34) to (0,1.49) node[above] {$v+c$};
+  \draw[->] (0,0) to (7.02,0) node[right] {$r$};
+  \node[left] at (0,0) {$0$};
+  \draw[blue!75!black,very thick] (0,1.12) .. controls (1.17,1.05) and (1.99,.84) .. (2.57,0)
+    .. controls (3.3,-1.07) and (4.1,-1.09) .. (4.85,0)
+    .. controls (5.46,.86) and (6.08,.87) .. (6.68,.92);
+  \foreach \r in {2.57,4.85}{\fill[magenta!80!black] (\r,0) circle (1.9pt);}
+  \node[magenta!75!black] at (3.71,.78) {supersonic};
+  \node at (1.28,-.64) {subsonic};
+  \node at (5.98,-.64) {subsonic};
+ \end{scope}
+\end{tikzpicture}
+
+\small Inward flow at one instant, shown schematically. In the shaded annulus even an\\
+outgoing sound wave moves towards the center in the laboratory frame.
+\end{center}
+
+The radial velocity of an outgoing long wave is $v+c$. Its zeros give the instantaneous sonic radii. Changing the equation of state can move both circles. Even if two laws give the same speed at a circle, they can give different slopes there. Indeed, for a gas in local equilibrium with $c=c(n)$ we have
+\[
+ \partial_r(v+c)=\partial_r v+\alpha c\,\partial_r\log n,\qquad
+ \alpha=\frac{d\log c}{d\log n},\qquad K=\frac{d\alpha}{d\log n}.
+\]
+How does this bring us back to our opening question? For $B(n)=c(2n)/c(n)$ we have
+\[
+ \frac{d\log B}{d\log n}=\alpha(2n)-\alpha(n)=\int_n^{2n} K(s)\,\frac{ds}{s}.
+\]
+A power law gives $K=0$. For the repulsive Lieb-Liniger gas at fixed coupling we found $K<0$~\cite{AL}. Thus $B$ decreases with the line density, from $2$ to $\sqrt2$. In the plane the interaction depends on the collision energy. At fixed width Popov's equation~\cite{Pop} gives $K>0$.
+
+What happens if the layer can expand? Here is $B(n)$ for the middle example of Section 8, with scattering length $348$ Bohr radii and $n$ in atoms per square micrometer. At constant coupling we would have $B(n)=\sqrt2\simeq1.41421$ throughout.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$n$ & $0.02$ & $0.13$ & $0.50$ & $1$ & $6.25$\\
+\midrule
+Fixed width & 1.42962 & 1.43061 & 1.43141 & 1.43186 & 1.43315\\
+Variable width & 1.42956 & 1.43011 & 1.42921 & 1.42713 & 1.39997\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With variable width the doubling factor first increases and then decreases. A change in width of less than one part in a thousand already suffices to reverse the sign of $K$ in this example. We study the equilibrium sound law here. Phonon correlations across a horizon require a separate dynamical analysis.
+
+\newpage
+We measure the transverse Gaussian width $w$ in units of the oscillator length $l_z$. For scattering length $a_s$ and standing wave period $D$, put
+\[
+ x=4\pi l_z^2n,\qquad A=\sqrt{2\pi}\,l_z/a_s,\qquad \delta=(\pi l_z/D)^2.
+\]
+We use the zero temperature energy
+\[
+ E(x,w)=xG(w)+xu-\frac{u^2}{2}(L+1/2),\qquad
+ G(w)=\frac14\left(w^{-2}+\frac{1-e^{-\delta w^2}}{\delta}\right),
+\]
+where $u$ is the planar chemical potential in oscillator units, $x=uL$, $L=Aw+\log(b/(w^2u))>1$ and $b$ sets the scale of the logarithm. At $\delta=0$ the potential term is $w^2/4$. We call this model a Popov gas. Inserting a variable width in the scattering law is a modeling assumption.
+
+On a branch of local minima set $\mathcal E(x)=E(x,w(x))$ and $c^2=x\mathcal E''(x)$ in oscillator units. The stable branch has $E_{ww}>0$ and $c^2>0$.
+
+\begin{introthm}
+For $26\leq A\leq31$, $0.046\leq\delta\leq0.048$ and $0.10\leq b\leq0.12$, the stable branch is unique. The function $\log c$ of $\log x$ has exactly one inflection on this branch, at a density satisfying
+\[
+ 0.087<x_1<0.120.
+\]
+The curvature is positive below $x_1$ and negative above it. At $x_1$ the width is the unique global minimizer.
+\end{introthm}
+
+At the reference density $12.5\,\mu{\rm m}^{-2}$ the model gives $K<0$. In our cesium examples the logarithmic slope is about $0.47$ and the speed is about $98\%$ of the constant-coupling value. For $l_z=207$ nm the theorem puts the inflection between $0.16$ and $0.23$ atoms per square micrometer. In the examples it occurs at about $1.5\%$ of the reference density.
+
+Let $A$ grow with $0.10\le b\le0.12$. Only the position and stiffness of the transverse minimum enter the leading term.
+
+\begin{introthm}
+Let $0\leq\delta\leq\bar\delta<2/e$ and let $w_0$ be the first minimum of $G$. On the stable branch there is a unique inflection near $w_0$ for all sufficiently large $A$. Its position satisfies
+\[
+ x_1\sim\frac{4w_0G''(w_0)}{3A}
+\]
+uniformly in $\delta$. For harmonic confinement the coefficient $8/3$ changes to $1/(6\log(8-4\sqrt3))$ if we minimize over the full transverse profile with width defined by the contact interaction.
+\end{introthm}
+
+At higher densities the Gaussian model has a second transition as the trap deepens.
+
+\begin{introthm}
+Fix $0<\bar\delta<2/e$. For all sufficiently large $A$ there is a unique $\delta_*(A,b)$ in $(0,\bar\delta)$ with
+\[
+ \delta_*(A,b)\sim\frac{(\log A)^2}{63A^2}.
+\]
+On the stable branch the number of inflections is $2$ at $\delta=0$, $3$ for $0<\delta<\delta_*$ and $1$ for $\delta_*\leq\delta\leq\bar\delta$. At equality there is also a double zero of the curvature without a change of sign.
+\end{introthm}
+
+The extra inflections lie beyond the planar low energy regime. In our cesium examples the Mora-Castin correction~\cite{MC} lowers the first inflection density by about $0.2\%$.
+
+The paper is organized as follows. Sections 1 and 2 study the energy and its minima. Sections 3-5 locate and count the inflections. Section 6 varies the transverse profile. Sections 7 and 8 treat cesium. Section 9 studies pressure corrections.
+
+\section{A gas in a thin layer}
+
+Bosons of mass $m$ move freely in a plane. In the perpendicular direction $z$ we center the cloud at a minimum of a standing wave of period $D$. We write
+\[
+ V(z)=U_0\sin^2(\pi z/D),\qquad
+ m\omega_z^2=2\pi^2 U_0/D^2,\qquad l_z^2=\frac{\hbar}{m\omega_z}.
+\]
+In particular $\delta=(\pi l_z/D)^2=\hbar\omega_z/(2U_0)$ is an inverse depth. The normalized trial wave function
+\[
+ \chi_w(z)=\frac{1}{\pi^{1/4}\sqrt{w l_z}}\exp\left(-\frac{z^2}{2w^2l_z^2}\right)
+\]
+has kinetic energy $\hbar\omega_z/(4w^2)$. Averaging the cosine in $2\sin^2 t=1-\cos(2t)$ gives the dimensionless transverse energy
+\[
+ G(w)=\frac1{4w^2}+\frac{1-e^{-\delta w^2}}{4\delta}.
+\]
+At $\delta=0$ we take the limit. Salasnich, Parola and Reatto~\cite{SPR} used a variable Gaussian width in the Gross-Pitaevskii theory.
+
+\subsection*{The planar equation}
+
+Denote the surface density by $n$ and the planar chemical potential by $\mu$. In the convention where $a_2$ is the zero of the logarithmic scattering solution, the equation of Popov~\cite{Pop} takes the form
+\[
+ n=\frac{m\mu}{4\pi\hbar^2}L,\qquad
+ L=\log\frac{4\hbar^2}{m\mu a_2^2 e^{2\gamma_E+1}},
+\]
+where $\gamma_E$ is Euler's constant. Schick~\cite{Sch} found the leading logarithm for hard disks. Fisher and Hohenberg~\cite{FH} revisited Popov's theory. We take the displayed law as exact in our model. Mora and Castin~\cite{MC} computed the next correction to the pressure. For rigorous energy expansions see Lieb and Yngvason~\cite{LY} and Fournais, Girardot, Junge, Morin and Olivieri~\cite{FG}.
+
+Petrov, Holzmann and Shlyapnikov~\cite{PHS} studied the effect of confinement on the coupling. Schnee and Yngvason~\cite{SY} proved a dimensional reduction. For harmonic confinement Petrov and Shlyapnikov~\cite{PS} give, in the convention of Ilg, Kumlin, Santos, Petrov and B\"uchler~\cite{Ilg},
+\[
+ a_2=2e^{-\gamma_E}\sqrt{\pi/B}\,l_z
+ \exp\left(-\sqrt{\pi/2}\,l_z/a_s\right).
+\]
+Here $a_s>0$ is the 3D scattering length and $B\simeq0.905$, see also Pricoupenko and Olshanii~\cite{PO}. Replacing $l_z$ by $w l_z$ in this formula alone extrapolates the harmonic calculation to a variable width in a sinusoidal potential.
+
+\begin{defn}
+Set $x=4\pi l_z^2n$, $u=\mu/(\hbar\omega_z)$ and $A=\sqrt{2\pi}\,l_z/a_s$. For $w>0$ define $u$ by
+\[
+ x=uL,\qquad L=Aw+\log\frac b{w^2u},\qquad L>1.
+\]
+We allow $1/10\le b\le 3/25$, including the nominal value $B/(\pi e)$. In units of $\hbar\omega_z/(4\pi l_z^2)$ the energy per unit area is
+\[
+ E(x,w)=xG(w)+xu-P(u,w),\qquad P(u,w)=\frac{u^2}{2}(L+1/2).
+\]
+We use the open domain $0<x<b e^{Aw-1}/w^2$.
+\end{defn}
+
+Indeed $P_u=x$ and $x_u=L-1>0$, so $u$ exists uniquely on this domain. In particular $E_x=G+u$. The constant $1/2$ in $P$ follows by integrating $uL$ from zero. At fixed $w$, $dL/d\log x=-L/(L-1)$. The corresponding speed and its logarithmic curvature are
+\[
+ c_{\rm fixed}^2=\frac{x}{L-1},\qquad
+ \frac{d^2\log c_{\rm fixed}}{d(\log x)^2}
+ =\frac{L(L+1)}{2(L-1)^4}>0.
+\]
+The following definition specifies what changes when the gas can expand.
+
+\begin{defn}
+A stable branch is a graph $w=w(x)$ with $E_w=0$, $E_{ww}>0$ and $\mathcal E''(x)>0$, where $\mathcal E(x)=E(x,w(x))$. On it put
+\[
+ c^2=x\mathcal E''(x)=x\frac{d}{dx}(G(w)+u),\qquad
+ K=\frac{d^2\log c}{d(\log x)^2}.
+\]
+The physical speed is $\sqrt{\hbar\omega_z/m}\,c$. We count as inflections only zeros of $K$ at which its sign changes.
+\end{defn}
+
+For example, the Schur complement formula gives $c^2=x(E_{xx}-E_{xw}^2/E_{ww})$. The speed decreases when the width can adjust. The sign of the curvature requires 2 further derivatives.
+
+\subsection*{Parametrizing the stationary states}
+
+For the rest of the paper take $A\ge26$ and $0\le\delta<2/e$ unless indicated otherwise. Write $w_0$ for the smaller root of $w^4 e^{-\delta w^2}=1$, and $w_+$ for the larger one. At $\delta=0$ take $w_0=1$, $w_+=\infty$. These conventions follow by differentiating $w^4 e^{-\delta w^2}$. The first root is a nondegenerate minimum of $G$. Set
+\[
+ y=\delta w^2,\quad v=e^y/w^4,\quad d=1-v,\quad
+ s=(Aw)^{-1},\quad p=Aw/L,\quad r=sp,\quad q=p-2r .
+\]
+In particular $r=1/L$. The variable $d$ increases from zero as $w$ leaves $w_0$.
+
+\begin{prop}\label{param}
+All stationary states are parametrized by $w_0<w<w_+$. They are given by
+\[
+ R=\frac{2G'}{A-2/w}=\frac{w^2e^{-y}ds}{1-2s},\qquad
+ L+\log L=Aw+\log\frac{b}{w^2R},\qquad u=RL,\qquad x=RL^2.
+\]
+There is a unique solution with $L>1$. It satisfies
+\[
+ d=bv(1-2s)p\exp((1-1/p)/s),\qquad 0<p<3/2.
+\]
+At the first minimum $x$ tends to zero.
+\end{prop}
+\begin{proof}
+Differentiating at fixed $x$ cancels the derivatives of $u$ and gives
+\[
+ E_w/x=G'-(A-2/w)u/(2L),\qquad 2G'=we^{-y}d.
+\]
+For $w<2/A$ a stationary point would require
+\[
+ L+\log L=Aw+\log\frac{b(2-Aw)}{1-w^4e^{-y}}
+ \leq1+\log\frac{b}{1-(2/A)^4}<1,
+\]
+as $t+\log(2-t)\leq1$ for $0<t<2$. The signs exclude $2/A\le w\le w_0$ and $w\ge w_+$. On the remaining interval stationarity gives the asserted formulas and determines a unique positive $L$.
+
+The exponential identity follows by substitution. If $p\ge3/2$, its right hand side is at least $(1/10)(12/13)(3/2)e^{26w/3}/w^4>1$ for $w\ge1$. Thus $L=Aw/p>1$. As $w\downarrow w_0$ at fixed parameters, $R\to0$ and $L=O(1+|\log R|)$, so $x\to0$.
+\end{proof}
+
+Use the derivative $\Delta=d\,w\partial_w$, meaning $d$ times $w\partial_w$ along the stationary curve. The 3 expressions controlling its stability are
+\[
+ j=4-2y-3d-\frac{2sd}{1-2s},\quad
+ J=j(1-r)+2dq,\qquad N=j+\frac{dq(3+r)}2 .
+\]
+
+\begin{prop}\label{differentials}
+On the stationary curve we have
+\[
+ j=\Delta\log R,\quad \Delta\log L=\frac{dq-rj}{1+r},\quad
+ W:=\Delta\log x=\frac{J}{1+r}.
+\]
+Where $J\ne0$ the squared speed is $uN/J$. Stability is equivalent to $N>0$.
+\end{prop}
+\begin{proof}
+Differentiate the parametric formulas, using $w\partial_w d=(4-2y)v$. Since $\Delta G=dq u/2$ and $\Delta \log u=j+\Delta\log L$, we get $\Delta(G+u)=uN/(1+r)$. Also
+\[
+ \partial_x(E_w/x)=-\frac{(A-2/w)(L+1)}{2L^2(L-1)}<0 .
+\]
+Consequently $E_{ww}$ has the sign of $dx/dw$. Finally $J=(1-r)N+dq(1+r)^2/2$, proving the last assertion.
+\end{proof}
+
+\section{Local stability and global minimization}
+
+In a standing wave the transverse energy tends to the finite value $G_\infty=1/(4\delta)$ at large width. A cloud may prefer this limit even while it resists small width changes. We first determine the local picture.
+
+\begin{thm}\label{loc}
+For $\delta>0$ the stable branch starts at $w_0$ and ends at the unique zero $w_c$ of $N$. The width remains a local minimum until the unique zero $w_f$ of $J$. We have
+\[
+ 1<\delta w_c^2<\delta w_f^2<2.
+\]
+At $\delta=0$ the branch is stable at every density $x>0$.
+\end{thm}
+\begin{proof}
+Put $P_1=3+2s/(1-2s)$. The 2 functions to test are
+\[
+ N=4-2y-d\left(P_1-\frac{q(3+r)}2\right),\qquad
+ \frac{J}{1-r}=4-2y-d\left(P_1-\frac{2q}{1-r}\right).
+\]
+Both parentheses are positive, since $p<3/2$, $r<3/52$ and $q/(1-r)<p$. Thus both expressions are negative for $y\ge2$. For $y\le1$ we have $N>0$. Indeed $P_1\le 37/12$, so this is immediate for $d\le3/25$. Otherwise the exponential identity forces $p>1$, hence $q>12/13$ and $P_1-q(3+r)/2<2$. At the lower endpoint $N$ tends to $4-2\delta w_0^2>0$ even if $\delta w_0^2>1$.
+
+Write $\mathcal D=w\partial_w$. At $N=0$ we have $\mathcal D\log L=q(1+r/2)>0$. Hence $\mathcal D r<0$, $\mathcal D q=p-q\mathcal D\log L\le p$. Since $\mathcal D d>0$ before $y=2$,
+\[
+ \mathcal D N\le -4y+d\left(\frac{2s}{(1-2s)^2}+\frac{p(3+r)}2\right)<0.
+\]
+At $J=0$ we have $\mathcal D\log L=q/(1-r)>0$ and the same reasoning gives
+\[
+ \mathcal D\left(\frac J{1-r}\right)
+ \le -4y+d\left(\frac{2s}{(1-2s)^2}+\frac{2p}{1-r}\right)<0.
+\]
+Thus both crossings are simple and unique. Their order follows from Proposition~\ref{differentials}. For $\delta=0$ one has $y=0$ throughout, and $x=w^3d A/(p^2(1-2s))\to\infty$.
+\end{proof}
+
+We compare all widths in the centered Gaussian family. A gravitational tilt $Fz$ averages to zero in each such state. Allowing the center to move would change the escape problem.
+
+\begin{thm}\label{glob}
+In a harmonic trap the stationary width is the unique global minimizer. For $0<\delta<e^{-1/2}$ there is a density $x_g$ on the stable branch such that the branch gives the unique global minimizer for $0<x\le x_g$. Its width $w_g$ at $x_g$ satisfies $\delta w_g^2<1$. For $x>x_g$ the infimum of $E/x$ is $G_\infty$ and is not attained. For $e^{-1/2}\le\delta<2/e$ this last conclusion holds at every density.
+\end{thm}
+\begin{proof}
+For $w<2/A$ take the other root $W_1>2/A$ of $AW_1-2\log W_1=Aw-2\log w$. This keeps $u,L$ fixed. We have $W_1<1/w$, since $A(1/w-w)+4\log w>0$ for $w<2/A$. The difference $G(W_1)-G(w)$ is bounded above by its harmonic value, which is strictly negative. Thus it suffices to minimize over $w\ge2/A$.
+
+At fixed $x$, admissible widths in this range form a half-line. At its left endpoint the derivative of $E/x$ into the interval is negative if $G'\le0$, including at $2/A$. If $G'>0$ and the boundary has $L=1$, the density there is larger than the stationary density at that width. The strict decrease of $E_w/x$ with $x$ gives the same conclusion by continuity. At infinity $u\to0$, and $E/x$ tends to $G_\infty$ or to infinity in the harmonic case. By Theorem~\ref{loc} the only possible finite minimum lies on the increasing part of $x(w)$. The turning point itself is not a minimum since $E_w$ has the same sign on both sides at that density.
+
+Put $e_s=E/x$ on this increasing part. Then
+\[
+ e_s=G+\frac u2(1-r/2),\qquad \frac{de_s}{dx}=\frac{P}{x^2}>0 .
+\]
+This settles the harmonic case. For $\delta>0$, substitution gives
+\[
+ 4\delta e^y(e_s-G_\infty)
+ = y-1+yd\left(\frac{2(1-r/2)}{p(1-2s)}-1\right).
+\]
+The parenthesis is positive. At the lower endpoint the expression tends to $y_0-1$, with $y_0=\delta w_0^2$ and $\delta=y_0 e^{-y_0/2}$. The function on the right of this last identity increases up to $y_0=2$. This gives the stated criterion and the unique crossing before $y=1$ whenever $y_0<1$.
+\end{proof}
+
+As the trap approaches a harmonic one, the 3 endpoints separate.
+
+\begin{prop}\label{threeends}
+As $\delta\downarrow0$, uniformly for $A\ge26$,
+\[
+ (\delta w_g^2,\delta w_c^2,\delta w_f^2)\longrightarrow
+ (1/2,5/4,3/2).
+\]
+At each endpoint, writing $Y$ for the corresponding limit, one has $x\sim A\delta^{-3/2}Y^{3/2}e^{-Y}$.
+\end{prop}
+\begin{proof}
+At fixed $0<y<2$ we have $w=\sqrt{y/\delta}\to\infty$, $v\to0$ and $p\to1$. Indeed the exponential identity first gives $p>1$ and then $1-1/p=O((1+\log w)/(Aw))$. Thus the 3 signs in the preceding proofs approach the signs of $2y-1$, $5/2-2y$ and $3-2y$. Bracketing the unique crossings proves the limits. The same estimates are uniform on compact subintervals, and $x=Aw^3 e^{-y}d/(p^2(1-2s))$ gives the last assertion.
+\end{proof}
+
+\section{The first inflection}
+
+The calculation near zero density works for any smooth transverse cost with a nondegenerate minimum. It is important to keep the logarithm in the planar equation even when $u$ is exponentially small in $A$. An expansion in $1/A$ at fixed $u$ would miss this region.
+
+\begin{thm}\label{first}
+Let $G$ be smooth near $w_0>0$ with $G'(w_0)=0$ and $g=G''(w_0)>0$. Use the same planar law as in Section 1. There is a fixed neighborhood to the right of $w_0$ in which, for all sufficiently large $A$, the stationary branch is stable and has just one curvature zero. It is simple, with a change from positive to negative, and
+\[
+ u_1\sim\frac{4g}{3A^2},\qquad
+ x_1\sim\frac{4w_0g}{3A},\qquad
+ w_1-w_0\sim\frac{2}{3w_0 A^2}.
+\]
+The assertions are uniform for smooth compact families with positive $w_0$ and $g$.
+\end{thm}
+\begin{proof}
+Put $\varepsilon=1/A$ and define
+\[
+ L_0=Aw_0+\log\frac{b}{w_0^2u},\quad a=\frac{A}{L_0},\quad
+ \eta=\varepsilon a,\quad V=ua,\quad \xi=ua^2.
+\]
+For $0<u\le u_0$ with $u_0$ small, $a$ stays bounded and can approach zero. With $h_0(w)=w-w_0-2\varepsilon\log(w/w_0)$ the stationary equation becomes
+\[
+ 2G'(w)(1+ah_0(w))=V(1-2\varepsilon/w).
+\]
+Treat $a,\varepsilon,V$ as independent variables. At $V=0$ the derivative in $w$ is $2g$. The implicit function theorem gives $w=w_0+V T$, where $T$ is smooth down to $a=0$ and
+\[
+ T=\frac{1-2\varepsilon/w_0}{2g}+O(V).
+\]
+The same argument works uniformly for the families in the statement. In particular this describes all states sufficiently close to $w_0$ on its right. Indeed at fixed $w$ the right side $u(A-2/w)/L$ of $2G'=u(A-2/w)/L$ increases strictly with $u$ and at $u_0$ is bounded below away from zero there for large $A$.
+
+Set $M=G(w)+u$. By Taylor expansion there are smooth functions $B_1,C_1$ of $a,\varepsilon,V$ such that
+\[
+ \log x=\log(uL_0)+\xi B_1,\qquad
+ M=G(w_0)+u(1+\xi C_1).
+\]
+Indeed $L/L_0=1+ah_0(w)$ and $G(w)-G(w_0)$ is divisible by $V^2=u\xi$. At $\varepsilon=V=0$ we have $B_1=1/(2g)$ and $C_1=1/(8g)$ independently of $a$.
+
+Write $\partial=u\partial_u$ along the branch. Then
+\[
+ \partial a=\eta a,\qquad \partial V=(1+\eta)V,\qquad
+ \partial\xi=(1+2\eta)\xi,\qquad\partial\eta=\eta^2.
+\]
+Consequently $\partial\log x=1-\eta+O(\xi)$, $\partial M=u(1+O(\xi))$ and $\partial w>0$ for small $u_0$ and large $A$. Since $\partial_x(E_w/x)<0$ for $w>2/A$, the positive derivative $dx/dw$ gives $E_{ww}>0$. Together with $\partial M>0$ this proves stability. We compute $K$ by taking 2 derivatives of $\log c^2=\log(\partial M)-\log(\partial\log x)$, each time using $\partial/(\partial\log x)$. The result is
+\[
+ K=\frac{\eta^2(1+\eta)}{2(1-\eta)^4}
+       +\xi\left(-\frac{3}{8g}+O(\varepsilon+V)\right).
+\]
+For details, the part independent of $\xi$ is the fixed-width curvature. All remaining terms are divisible by $\xi$ with smooth quotients. To compute the coefficient at $\varepsilon=V=0$ we can set $\eta=0$ in these quotients. The linear coefficient in $\log c^2$ is $2C_1-B_1$. Changing the first derivative from $\partial$ to $\partial/(\partial\log x)$ subtracts another $B_1$. The second derivative preserves this linear coefficient because $\partial\xi=\xi$ at $\eta=0$. Dividing by $2$ gives $C_1-B_1=-3/(8g)$.
+
+Now $\xi/\eta^2=A^2u$. After division by $\eta^2$, the curvature is positive for $A^2u$ sufficiently small and negative for $A^2u$ sufficiently large in the given neighborhood. On compact subintervals of $0<U=A^2u<\infty$ the quotient converges with its first derivative to
+\[
+ \frac12-\frac{3U}{8g}.
+\]
+This follows from the smooth quotients above and $a\to1/w_0$ on this scale. The unique simple crossing gives the 3 equivalents.
+\end{proof}
+
+For the standing wave we have $g=(2-y_0)e^{-y_0}$ with $y_0=\delta w_0^2$. The theorem applies uniformly on $0\le\delta\le\bar\delta<2/e$. At fixed $\delta<e^{-1/2}$ the inflection occurs before loss of global minimization for large $A$, by the strict energy gap at $w_0$. Close to the limiting depth one can locate the boundary more precisely.
+
+\begin{prop}\label{lowglobal}
+There is a unique inverse depth $\delta_g(A,b)$ near $e^{-1/2}$ at which the first inflection coincides with the end of global minimization. For large $A$,
+\[
+ \delta_g(A,b)=e^{-1/2}-\frac4{3eA^2}+o(A^{-2}).
+\]
+In this neighborhood the first inflection is a global minimum in the width variable precisely for $\delta\le\delta_g(A,b)$.
+\end{prop}
+\begin{proof}
+The implicit equations in the preceding proof give the equivalents with one derivative in $\delta$ on a compact neighborhood of $e^{-1/2}$. Indeed $a$ at fixed $U$ is the reciprocal of $w_0+\varepsilon\log(b A^2/(w_0^2 U))$, and the limiting zero in $U$ is simple. Hence at $x_1$ the energy difference per particle is
+\[
+ e_s-G_\infty=\frac{y_0-1}{4\delta e^{y_0}}
+       +\frac{2g}{3A^2}+o(A^{-2})
+\]
+with one derivative, since $G(w_1)-G(w_0)=O(A^{-4})$. At $\delta=e^{-1/2}$ the derivative of the first term is $1/2$ and $g=1/e$. The claimed boundary follows from Theorem~\ref{glob}.
+\end{proof}
+
+\section{Between the 2 density scales}
+
+We show that every further curvature zero must escape to infinite width as $A$ grows. The key is a strict sign for a limiting problem in which the logarithmic correction has disappeared. Write $\mathcal D=w\partial_w$ as before.
+
+\begin{lem}\label{limit}
+On sets where $d$ is bounded below by a positive constant and $0\le y\le2$, one has $p\to1$ as $A\to\infty$ with every fixed number of $\mathcal D$ derivatives. In the limit
+\[
+ J_0=3-2y+v,\quad N_0=(5-4y+3v)/2,\quad
+ x_0=w^3 e^{-y}d,\quad c_0^2=w^2 e^{-y}d\,N_0/J_0
+\]
+are the expressions for $J,N,x/A,c^2$, respectively, with the signed expression for $c_0^2$ taken where $J_0>0$. For $x/A$ and $c^2$ the convergence is relative away from zeros.
+\end{lem}
+\begin{proof}
+The equation for $\zeta=1/p$ becomes
+\[
+ \zeta=1+s\log(bv/d)+s\log((1-2s)/\zeta).
+\]
+Here $s\log(bv/d)=O((1+\log w)/(Aw))$ with the same bound after any fixed number of derivatives, since $\mathcal D y=2y$, $\mathcal D v=(2y-4)v$. The equation is strictly increasing in $\zeta$ after moving the last term to the left. The implicit function theorem near $\zeta=1$ gives the result by substitution.
+\end{proof}
+
+Let $k=d/J_0$, the logarithmic derivative of the width with respect to $x_0$. Then $c_0^2=(x_0/w)(1-k/2)$. In the following sign calculation $v=0$ is allowed by continuity.
+
+\begin{lem}\label{middle}
+For $0\le v<1$, $0\le y<2$ and $N_0>0$, the limiting curvature $K_0=(k\mathcal D)^2\log c_0$ is strictly negative unless $y=v=0$. At $N_0=0$ the product $N_0^2 K_0$ extends to a strictly negative value.
+\end{lem}
+\begin{proof}
+Use primes for $\mathcal D$. On the stable interval $0<k<2$, and
+\[
+ K_0=-\frac{k}{2}\left(k'+\frac{2(k')^2}{(2-k)^2}
+                         +\frac{k k''}{2-k}\right).
+\]
+Put $B_2=2-y$ and $U=yd+B_2^2 v$. Direct differentiation gives
+\[
+ J_0=2B_2-d,\qquad k'=\frac{4U}{J_0^2},\qquad
+ U'=2yd-2B_2(y+B_2^2)v .
+\]
+Unless $y=v=0$, $U>0$ and $U'/U\ge-2B_2-2y/B_2$. It suffices to show
+\[
+ \frac{2-k}{k}-2\frac{J_0'}{J_0}-2B_2-\frac{2y}{B_2}>0,
+\]
+since this bounds $(2-k)/k+k''/k'$ from below.
+
+Set $t=d/B_2$. We have $0<t<4/3$ and $0<B_2\le\min(2,1/t)$. Multiplying the last expression by $B_2 t(2-t)$ gives
+\[
+ -(2t^2+4t)B_2^2+(t^2-10t+8)B_2+4t^2+8t.
+\]
+It is concave in $B_2$ and positive at zero. At $B_2=2$ for $t\le1/2$ it equals $16-28t-2t^2>0$. At $B_2=1/t$ for $t\ge1/2$ it equals $4t^2+9t+4/t-12>0$ since $9t+4/t\ge12$. This proves the strict sign.
+
+At $N_0=0$ we have $J_0=d/2>0$ and $\mathcal D N_0=-4y-3(2-y)v<0$. The limiting product is $-(k\mathcal D N_0)^2/2$ by differentiating $\log N_0$ twice.
+\end{proof}
+
+The use of the product at the stability endpoint avoids any assumption of uniform relative accuracy for a vanishing speed.
+
+\begin{prop}\label{escape}
+For $0\le\delta\le\bar\delta<2/e$, every sequence of stable curvature zeros other than the first, with $A\to\infty$, satisfies
+\[
+ w\to\infty,\qquad y\to0,\qquad v\to0 .
+\]
+In particular at each fixed positive inverse depth in this range the first inflection is the only one for sufficiently large $A$.
+\end{prop}
+\begin{proof}
+Outside the uniform neighborhood in Theorem~\ref{first}, $d$ is bounded away from zero since it increases up to $y=2$. Take limits of $y,v$ along a subsequence. We have $N_0\ge0$ and $J_0\ge d/2>0$ at the limit. The quantity $N^2 K$ is continuous there in the variables and their derivatives, by writing $2\log c=\log u+\log N-\log J$. In particular the derivatives of $\log u=2\log w-y+\log d-\log p-\log(1-2s)$ of positive order stay bounded. Lemmas~\ref{limit} and \ref{middle} force $y=v=0$ at every such limit. Since $v\ge w^{-4}$ the width diverges.
+\end{proof}
+
+\section{How 2 inflections coalesce}
+
+We examine the corner $y=v=0$ left open by Proposition~\ref{escape}. There are 3 competing terms. The kinetic energy of the Gaussian contributes a term in $v$, the standing wave contributes one in $y$, and the planar interaction contributes one in $s\log w$.
+
+\begin{lem}\label{corner}
+Set $\lambda=s\log(bv/d)$. Near the origin in $y,v,s,\lambda$ the curvature has an analytic representation
+\[
+ 135 K=-14y-8v-2\lambda-7s+O_2,
+\]
+where $O_2$ denotes analytic terms of degree at least 2. This remainder stays of order $2$ after any fixed number of $\mathcal D$ derivatives.
+\end{lem}
+\begin{proof}
+Treat the 4 variables as independent. The implicit equation in Lemma~\ref{limit} gives $\zeta=1+\lambda+O_2$. In particular
+\[
+ N=5/2-2y+3v/2-9s/2-3\lambda/2+O_2,\qquad
+ J=3-2y+v-7s-2\lambda+O_2 .
+\]
+We subtract an affine function of $\log x$ before differentiating. Since $x/A=w^3e^{-y}d \zeta^2/(1-2s)$ and $u=w^2e^{-y}d \zeta/(1-2s)$, we get
+\begin{align*}
+ \log c-\tfrac13\log(x/A)
+ &=\frac{-y+\log d-\log(1-2s)-\log \zeta}{6}
+      +\tfrac12\log(N/J)\\
+ &=\tfrac12\log(5/6)-7y/30-v/30+3s/5-2\lambda/15+O_2 .
+\end{align*}
+The action of $\mathcal D$ on the 4 variables is
+\[
+ (2y,(2y-4)v,-s,-\lambda+s(2y-4)/d).
+\]
+It preserves the order of the remainder. Since $\mathcal D\log x$ has constant term $3$, we need only apply $\mathcal D^2/9$ to the linear part. In particular $\mathcal D^2\lambda=\lambda+8s+O_2$, giving the stated expansion.
+\end{proof}
+
+Call any zero other than the first one a further zero. We use the variables
+\[
+ X=\frac{w^3\log A}{A},\qquad \ell=\frac{\delta A^2}{(\log A)^2},
+ \qquad \rho=\left(\frac{\log A}{A}\right)^{4/3}.
+\]
+It is necessary to control the ends of the $X$ interval as well as the behavior on compact sets.
+
+\begin{prop}\label{scale}
+Along any sequence of further zeros as $A\to\infty$ we have
+\[
+ 14y+8v\sim 8s\log w,\qquad
+ 135\mathcal D K=-42y+24v+o(y+v).
+\]
+Consequently $X$ is bounded below away from zero and $\ell$ is bounded above. If $\ell$ is bounded below away from zero, $X$ is also bounded above. All further zeros belong to the globally minimizing branch for sufficiently large $A$.
+\end{prop}
+\begin{proof}
+By Proposition~\ref{escape}, $\lambda=-4s\log w+O(s)$ and $w\to\infty$. The remainder in Lemma~\ref{corner} is $o(y+v+s\log w)$, proving the first relation. Applying $\mathcal D$ to the expansion and eliminating $\lambda$ by $K=0$ gives the second one.
+
+In particular $w^3\log w\ge c_1 A$ and $\delta\le c_2\log w/(Aw^3)$ for some positive constants $c_1,c_2$. The first inequality implies $X\ge c_3>0$ by considering $w\le A$ and $w>A$. For $X\ge M>0$, monotonicity of $\log w/w^3$ for large $w$ gives
+\[
+ \ell\le\frac{c_2\log(MA/\log A)}{3M\log A}
+\]
+for each fixed $M$ and all sufficiently large $A$. This proves both bounds. Finally $y\to0$, whereas the global endpoint has $y\to1/2$ by Proposition~\ref{threeends} for positive $\delta\to0$. For $\delta=0$ use Theorem~\ref{glob}.
+\end{proof}
+
+The remaining calculation reduces to a quadratic polynomial. To keep the logarithmic correction as well, put
+\[
+ F_A(X,\ell)=\frac{135w^4}{8}K,\qquad
+ t=w^3/A=X/\log A,\qquad \beta=(2\log b+7)/8 .
+\]
+
+\begin{lem}\label{parabola}
+On compact intervals of $X>0$ and bounded intervals of $\ell\ge0$ one has
+\[
+ F_A=-1+t\left(\frac{\log(At)}3-\beta\right)
+           -\frac74\delta A^2t^2+O(\rho)
+ \ \longrightarrow\ F=-1+\frac X3-\frac74\ell X^2 .
+\]
+The bound and convergence hold with every fixed number of derivatives in $X,\ell$.
+\end{lem}
+\begin{proof}
+On these sets $y=\ell X^{2/3}\rho$, $v=e^yX^{-4/3}\rho$, $s=X^{-1/3}\rho/\log A$ and $\lambda=O(\rho)$, also with derivatives. The stable branch covers the sets for large $A$ since $N\to5/2$. Multiply Lemma~\ref{corner} by $w^4/8$ and use $\log(bv/d)=\log b-4\log w+O(\rho)$. In particular $w^4 O_2=O(\rho)$ with the indicated derivatives.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.98cm,y=0.93cm,>=stealth]
+ \draw[->] (0,-1.34) to (0,1.52) node[above] {$F$};
+ \draw[->] (0,0) to (4.38,0) node[right] {$X/6$};
+ \foreach \z in {1,2,3,4}{\draw (\z,.05) to (\z,-.05) node[below] {\small $\z$};}
+ \draw[gray,dotted] (0,-1) to (4.05,-1);
+ \node[left] at (0,-1) {\small $-1$};
+ \draw[blue,thick,domain=0:4.08,samples=90] plot (\x,{-1+2*\x-.5*\x*\x});
+ \draw[magenta,thick,domain=0:2.08,samples=60] plot (\x,{-1+2*\x-\x*\x});
+ \draw[teal,thick,domain=0:1.10,samples=60] plot (\x,{-1+2*\x-2*\x*\x});
+ \fill[magenta] (1,0) circle (1.7pt);
+ \node[blue] at (2.12,1.34) {\small $63\ell=1/2$};
+ \node[magenta] at (2.63,-.69) {\small $63\ell=1$};
+ \node[teal] at (.51,-1.47) {\small $63\ell=2$};
+\end{tikzpicture}
+
+\small Limiting curvature on the larger density scale. At $63\ell=1$ the 2 zeros meet.
+\end{center}
+
+The limiting parabola determines the number of inflections for large $A$.
+
+\begin{thm}\label{fold}
+For fixed $0<\bar\delta<2/e$ and large $A$ the stable branch has $2$, $3$ or $1$ inflections for $\delta=0$, $0<\delta<\delta_*$ and $\delta_*\le\delta\le\bar\delta$, respectively. At the unique threshold $\delta_*$ there is also a double zero of $K$ with $X_*\to6$, $\ell_*\to1/63$ and $x_*\sim6A^2/\log A$. More precisely, let $\mathcal W>0$ solve $\mathcal W e^{\mathcal W}=6A e^{-3\beta-1}$. Then
+\[
+ \delta_*=\frac{\mathcal W(\mathcal W+2)}{63A^2}(1+O(\rho)),\qquad
+ w_*^3=\frac{6A}{\mathcal W}(1+O(\rho)).
+\]
+The errors are uniform in $b$.
+\end{thm}
+\begin{proof}
+Set $\ell_0=1/126$. Choose $M>1/63$ so large that no further zeros exist for $\ell>M$ by Proposition~\ref{scale}. For $\ell_0\le\ell\le M$ all further zeros lie in the interior of a fixed compact interval of positive $X$. Enlarge it to include $6$ and make the limiting $F$ negative at both ends for every such $\ell$. On this interval $F_A$ is strictly concave in $X$ and strictly decreasing in $\ell$, by Lemma~\ref{parabola}. Its maximum passes from positive to negative exactly once, since $F(6,\ell_0)>0$ and $F(X,M)<0$. At the crossing it has a double zero. Below it there are 2 simple zeros, and above it none.
+
+For $0\le\ell\le\ell_0$, $F_A(6,\ell)>0$. Every further zero to the left of $6$ is an upward crossing, and every one to the right a downward crossing. Indeed on bounded $X$ this follows by passage to a subsequence and the simple roots of $F$, since $X$ is bounded away from zero at these zeros. If $X\to\infty$ then $v/(s\log w)\to0$, so Proposition~\ref{scale} gives $\mathcal D K<0$. These arguments by sequences are uniform also when $b$ varies in its compact interval.
+
+The curvature is negative just after the first inflection. For positive $\delta$ it is negative again near $w_c$, because $N$ has a simple zero there, $J>0$ and $2\log c$ contains $\log N$. For $\delta=0$ it is eventually positive by Lemma~\ref{corner}, since $s\log w$ dominates both $v$ and $s$ at fixed $A$ as $w\to\infty$. This proves the count in all cases. The density equivalent follows from $x\sim Aw^3$.
+
+Finally omit the $O(\rho)$ term in Lemma~\ref{parabola} and solve for a double zero in $t$. Elimination gives
+\[
+ t(\log(At)-3\beta-1)=6,\qquad
+ \delta A^2=\frac{2(\log(At)-3\beta+1)}{21t}.
+\]
+Thus $t=6/\mathcal W$ and $\delta A^2=\mathcal W(\mathcal W+2)/63$. Since $\mathcal W/\log A\to1$, this approximate solution tends to the same point in $(X,\ell)$. Since $F_\ell F_{XX}\ne0$ there, the map $(F,F_X)$ is locally invertible. Lemma~\ref{parabola} gives an $O(\rho)$ distance in $(X,\ell)$ between the solutions. Both limiting coordinates are nonzero, giving the relative errors.
+\end{proof}
+
+At this transition the central three-dimensional gas parameter is small,
+\[
+ n|\chi_{w_*}(0)|^2a_s^3=\frac{x_*}{\sqrt2\,w_* A^3}\longrightarrow0.
+\]
+At the same time $u\sim w_*^2\to\infty$. Thus small three-dimensional gas parameter alone cannot justify the planar equation used here.
+
+\section{Beyond the Gaussian profile}
+
+How much does the first inflection depend on the assumed shape of the cloud? We can answer this question at weak coupling in a harmonic trap. A useful definition of width comes from the contact interaction. In oscillator units set
+\[
+ H_z=\frac12(-\partial_z^2+z^2),\qquad
+ w(f)=\left(\sqrt{2\pi}\int_{\mathbb R} f(z)^4\,dz\right)^{-1}
+\]
+for a real normalized transverse wave function $f$ in the form domain of $H_z$. For the Gaussian $\chi_w$ of Section 1 with $l_z=1$ we recover $w(\chi_w)=w$. We keep $L=Aw(f)+\log(b/(w(f)^2u))$ and minimize over $f$. Only $w(f)$ enters the planar part. Consequently the new transverse cost is
+\[
+ \widetilde G(w)=\inf\{\langle f,H_z f\rangle:\|f\|_2=1,\ w(f)=w\}.
+\]
+This choice tests the effect of profile relaxation at a fixed prescription for scattering. Scattering by a general transverse potential is a separate problem.
+
+\begin{thm}\label{profile}
+Near $w=1$ the cost $\widetilde G$ is analytic and its minimizer is unique up to sign. It has a nondegenerate minimum at $1$ with
+\[
+ \frac1{\widetilde G''(1)}=8\log(8-4\sqrt3).
+\]
+In this model the first inflection satisfies $A x_1\to 1/(6\log(8-4\sqrt3))$.
+\end{thm}
+\begin{proof}
+Let $\phi_j$ be the normalized Hermite functions with eigenvalues $j+1/2$. Near $\phi_0$ write $f=(1-\|h\|_2^2)^{1/2}\phi_0+h$ with $h\perp\phi_0$. Then
+\[
+ \langle f,H_zf\rangle=\tfrac12+\langle h,(H_z-\tfrac12)h\rangle,\qquad
+ D w(0)h=-4\sqrt{2\pi}\int \phi_0^3 h=:\mathcal L h ,
+\]
+where the differential is taken in this chart. The width is analytic in the form norm by the one-dimensional Sobolev embedding. The energy Hessian $T=2(H_z-1/2)$ on the complement of the ground state is coercive in this norm and $\mathcal L\ne0$, as is seen by differentiating the Gaussian family. The linearized multiplier system at $h=0$ has matrix
+\[
+ \begin{pmatrix}T&-\mathcal L^*\\ \mathcal L&0\end{pmatrix}.
+\]
+It is invertible since $\mathcal L T^{-1}\mathcal L^*>0$. The analytic implicit function theorem gives a unique nearby stationary point, with positive constrained Hessian. It gives the infimum as well. Indeed the Gaussian competitor has energy tending to $1/2$, and the spectral gap forces every competitor of at most this energy into the same chart up to sign. There the Hessian of the Lagrangian stays uniformly positive in a fixed ball for small multiplier.
+
+The derivative of the minimum with respect to the prescribed width is the multiplier. Differentiating the system gives
+\[
+ \frac1{\widetilde G''(1)}=\mathcal L T^{-1}\mathcal L^*
+ =16\pi\sum_{j\ge1}\frac{|\langle\phi_j,\phi_0^3\rangle|^2}{j}.
+\]
+The odd terms vanish. Integrating the generating function $\exp(2zt-t^2)$ of the Hermite polynomials against $e^{-2z^2}$ gives $\sqrt{\pi/2}\exp(-t^2/2)$, hence
+\[
+ \langle\phi_{2m},\phi_0^3\rangle=
+ \frac{(-1)^m\sqrt{(2m)!}}{\sqrt{2\pi}\,4^m m!}.
+\]
+Thus the inverse stiffness equals
+\[
+ 4\sum_{m\ge1}\frac{\binom{2m}{m}}{m16^m}
+ =4\int_0^{1/16}\frac{(1-4t)^{-1/2}-1}{t}\,dt
+ =8\log(8-4\sqrt3).
+\]
+Theorem~\ref{first} now proves the equivalent for $x_1$.
+\end{proof}
+
+Tacla and Caves~\cite{TC} obtained the same sum for an anisotropic Gross-Pitaevskii gas. Here it lowers the coefficient from $8/3$ to $2.404$, a change of nearly $10\%$. For a standing wave one must also specify how to confine the gas to one well.
+
+\section{An interval proof at finite coupling}
+
+The weak coupling estimates give no explicit lower bound on $A$ for their validity. We now treat
+\[
+ 26\le A\le31,\qquad 0.046\le\delta\le0.048,\qquad 0.10\le b\le0.12
+\]
+directly. The program \texttt{verify.py} uses real balls with outward error bounds in Johansson's Arb~\cite{Arb} at 80 bits. It stops with an error if any box remains undecided at the prescribed depth.
+
+\begin{thm}\label{certificate}
+Throughout this parameter box there is exactly one curvature zero on the stable branch. It is a simple downward crossing, with
+\[
+ 0.087<x_1<0.120,\qquad 0.0024<u_1<0.0042 .
+\]
+It occurs while the transverse width is the unique global minimizer.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{loc} it suffices to treat $y<2$, so $1<w<7$. In this interval $d$ increases through $1/50$. We split the computation at this value.
+
+\smallskip
+\noindent\emph{The region $d\ge1/50$.}
+By Proposition~\ref{param}, $1/2<p<3/2$, since $p\le1/2$ implies $d\le0.06 e^{-26}$. Starting with this enclosure of $p$ we substitute 5 times in
+\[
+ p=\frac1{1+s\log(bv(1-2s)p/d)} .
+\]
+Each substitution encloses the same solution, so no convergence estimate is needed. With $W=\Delta\log x$ put
+\[
+ \Lambda=\Delta\log L,\qquad \Psi=J\Delta N-N\Delta J,\qquad \Theta=NJ .
+\]
+From $2\log c=\log x-\log L+\log N-\log J$ we get
+\[
+ 2W^2 \Theta^2 K=-(\Delta\Lambda)\Theta^2+\Theta\Delta \Psi-\Psi\Delta \Theta+
+                         (\Lambda \Theta-\Psi)\Theta\Delta\log W.
+\]
+The right hand side is regular at $N=0$. The program \texttt{body.py} divides the $\delta$ interval in half and bisects the width interval as needed, retaining the full intervals of $A$ and $b$. It excludes 23 boxes by $y\ge2$, $d<1/50$ or $N<0$. On 146 boxes it verifies $J>0$, $\Delta N<0$ and strict negativity of the right hand side. This proves $K<0$ in this part of the stable branch.
+
+\smallskip
+\noindent\emph{The region $0<d\le1/50$.}
+Since $y\mapsto y^2 e^{-y}$ increases for $0<y<2$, the identity $y^2e^{-y}=\delta^2/v$ gives $0.046\le y\le0.055$. Also $w^4=e^y/v$ gives $0.030\le s\le0.039$. The exponential identity in Proposition~\ref{param} gives $p<1$. Set $z=d/p^2$. If $p\le3/4$ we have
+\[
+ z\le \frac{0.12}p\exp(26(1-1/p))\le0.16 e^{-26/3}<1/16384.
+\]
+Otherwise $z\le(1/50)(4/3)^2<1/16$. This covers the low density region by 2 rectangles in $(z,p)$ with the indicated bounds on $y,s$.
+
+Use a dot for $d/d\log x$. With $h=d(1+r)/J$ and $m_1=(dq-rj)/J$ we have
+\[
+ \dot d=(4-2y)(1-d)h,\quad \dot y=2yh,\quad \dot s=-sh,\quad
+ \dot p=p(h-m_1),\quad \dot{\log L}=m_1 .
+\]
+Near zero density both $p$ and $K$ tend to zero. To remove the common small factor the program \texttt{low.py} stores for each function $f$ the 4 quantities
+\[
+ f,\qquad \dot f/p^2,\qquad \ddot f/p^2,\qquad \dddot f/p^2 .
+\]
+The divisor is evaluated at the point after differentiation. For the first rates we use $h/p^2=z(1+r)/J$ and $m_1/p=(d(1-2s)-sj)/J$. Differentiating the original equations gives the higher derivatives by the product and quotient rules, without dividing by an interval containing $p=0$. For instance the middle term in the second derivative of $fg$ after scaling is $2p^2(\dot f/p^2)(\dot g/p^2)$.
+
+On bisecting the rectangles in $z,p$ the program discards 13 boxes with $d>1/50$. It verifies $J,N>0$ on all remaining boxes, with the following outcomes.
+\[
+ \begin{array}{c|rrr}
+ \text{test}&2K/p^2>0&2K/p^2<0&2\dot K/p^2<0\\ \hline
+ \text{boxes}&49&85&255
+ \end{array}
+\]
+Thus every possible zero is a strict downward crossing. There can be at most one.
+
+\smallskip
+\noindent\emph{Existence and location.}
+The formulas for converting back to density and chemical potential are
+\[
+ x=\frac{z}{s(1-2s)\sqrt{e^y v}},\qquad u=xsp .
+\]
+At $d=1/50$ we have $z\ge1/50$, hence $x>0.15$. For $0.07\le x\le0.15$ on this lower part of the branch the same formula gives $1/1024<z<1/128$, hence $p>3/4$. Starting with $3/4\le p\le1$, the program \texttt{bracket.py} uses 6 substitutions in
+\[
+ p=\frac1{1+s\log(bv(1-2s)/(zp))}
+\]
+with $0.98\le v\le1$. On each of 64 equal subintervals of $0.030\le s\le0.039$ it checks $K>0$ at $x=0.07$ and $K<0$ at $x=0.15$. This proves existence.
+
+For the tighter enclosure we use $1/32\le s\le5/128$, valid by the same bounds on $w,A$, and the preceding interval for $z$. After the substitutions we use $v=1-zp^2$ to enclose $w,A,x,u$. Subdivision in $z,s$ and when needed in $b,y$ excludes 80 boxes by the bounds on $A$ and 4251 by strict sign of $K$. All 411 remaining boxes satisfy both enclosures in the statement.
+
+Finally, throughout the low region $w^4\le e^{0.055}/0.98$ and $u=w^2 e^{-y}zp/(1-2s)<0.08$. Thus $e_s\le(w^{-2}+w^2)/4+u/2<0.61$, whereas $G_\infty>5$. Theorem~\ref{glob} proves global minimization.
+\end{proof}
+
+\section{The cesium experiment}
+
+Tamura, Khlebnikov, Chen and Hung~\cite{horizon} report $\omega_z/(2\pi)\simeq1.8$ kHz, $l_z\simeq207$ nm and $328\le a_s/a_0\le368$ for cesium, with $a_0$ the Bohr radius. We take $D=3\,\mu{\rm m}$ from Tamura, Chen and Hung~\cite{trap}. We use the quoted length for densities and frequency for energies.
+
+For these inputs $\delta\simeq0.04699$ and $26.64<A<29.90$. By Theorem~\ref{certificate},
+\[
+ 0.16<n_1<0.23\quad\text{in atoms per square micrometer}.
+\]
+Take $b=0.905/(\pi e)$ and the background density $n_b=12.5\,\mu{\rm m}^{-2}$ used at $14$ ms in the loss model of Tamura, Khlebnikov, Chen and Hung~\cite{horizon}. Write $c_{\rm mf}^2=x/A$ and $\alpha=d\log c/d\log x$. The middle row uses the midpoint of the reported range.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$a_s/a_0$ & $A$ & $w_1$ & $u_1$ & $n_1\ (\mu{\rm m}^{-2})$ & $(c/c_{\rm mf})_b$ & $\alpha_b$\\
+\midrule
+328 & 29.894 & 1.012745 & 0.002878 & 0.18095 & 0.98249 & 0.47440\\
+348 & 28.176 & 1.012822 & 0.003248 & 0.19301 & 0.98282 & 0.47270\\
+368 & 26.645 & 1.012903 & 0.003642 & 0.20516 & 0.98320 & 0.47096\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the middle row the leading term $4w_0g/(3A)$ of Theorem~\ref{first} gives $x_1\simeq0.0891$, about $14\%$ below the value $0.1039$ from \texttt{predict.py}. In all 3 examples the width changes by less than $0.1\%$ from $w_0\simeq1.012106$ to $w_1$.
+
+\begin{prop}
+Throughout the box of Theorem~\ref{certificate}, the ratio $c/c_{\rm mf}$ has a unique maximum on the stable branch, at a density higher than the inflection density. At $x_b=4\pi(0.207)^2\,12.5$ we have
+\[
+ 0.978<c/c_{\rm mf}<0.987.
+\]
+At this density the width still gives the global minimum.
+\end{prop}
+\begin{proof}
+At zero density $\alpha\to1/2$. Indeed $p,d\to0$, $J,N\to4-2\delta w_0^2>0$ and the first rates in Section 7 tend to zero, so the logarithmic derivative of $c^2=xN/(LJ)$ tends to one. At $w_c$ the simple zero of $N$ gives $\alpha\to-\infty$. Theorem~\ref{certificate} shows that $\alpha$ increases up to $x_1$ and decreases thereafter. Consequently $\alpha-1/2$, the logarithmic derivative of the ratio, changes sign exactly once.
+
+The program \texttt{background.py} splits $[26,31]$ into 5 unit intervals. In each, the substitutions of Section 7 give $x(1.05)<x_b<x(1.10)$. Throughout this width range $y<1$ and $d>1/50$, so the branch is stable. We split the width range into 128 equal parts and discard boxes excluding $x_b$. On the 59 remaining boxes the program uses
+\[
+ \left(\frac{c}{c_{\rm mf}}\right)^2=\frac{p}{w}
+                  \left(1-\frac{dq(1-r)/2-rj}{J}\right).
+\]
+It verifies the stated bounds and $e_s\le(w^{-2}+w^2)/4+xr/2<1<G_\infty$.
+\end{proof}
+
+There is also a unique maximum of $B(n)=c(2n)/c(n)$ where both speeds are defined. Indeed $2x_1<x_b$ and $d\log B/d\log n=\alpha(2n)-\alpha(n)$. This difference is positive up to $n_1/2$ and negative from $n_1$ onwards. Between these densities $\alpha(2n)$ decreases while $\alpha(n)$ increases. For the middle row the maximum is about $1.43011$ at $n\simeq0.13333\,\mu{\rm m}^{-2}$ by \texttt{profiles.py}.
+
+The inflection occurs at about $1.5\%$ of $n_b$. Could it be seen in a superfluid? For a uniform gas in equilibrium the Nelson-Kosterlitz jump~\cite{NK} at the Berezinskii-Kosterlitz-Thouless transition gives, with $n_s$ the superfluid number density just below the transition,
+\[
+ \frac{k_BT_{\rm BKT}}{\hbar\omega_z}=\frac{\pi l_z^2 n_s}{2}\le\frac{x}{8}.
+\]
+Thus $x_1<0.120$ puts the transition below about $1.3$ nK at the nominal frequency. The weak coupling estimate of Prokof'ev, Ruebenacker and Svistunov~\cite{PRS} gives
+\[
+ k_BT_{\rm BKT}\simeq\frac{2\pi\hbar^2 n}{m\log(380/\widetilde g)},\qquad
+ \widetilde g=\sqrt{8\pi}\,a_s/l_z=4\pi/A .
+\]
+For the middle row this gives about $0.66$ nK at $n_1$ and $42$ nK at $n_b$. At a few nK a uniform gas at $n_1$ would lie above the transition. The initial bound $T<10$ nK of Tamura, Khlebnikov, Chen and Hung~\cite{horizon} leaves the phase at this density undetermined. To test the zero temperature law one would need an independent measurement of $c$ with $k_BT\ll\mu_1$. Here $\mu_1/k_B$ is only $0.25$ to $0.31$ nK.
+
+\newpage
+\subsection*{Two densities and a sonic radius}
+
+At what density is the exponent $\alpha$ largest? At what density is the speed ratio $c/c_{\rm mf}$ largest? The first answer is $n_1$. The second is the density $n_{\rm max}$ at which $\alpha$ comes back down to $1/2$, since
+\[
+ \frac{d}{d\log n}\log\frac{c}{c_{\rm mf}}=\alpha-\frac12.
+\]
+For the middle example these densities differ by a factor of about $26$. The two graphs show what happens if we freeze the width at $w_0$ or let it adjust to the density.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth]
+ \begin{scope}[x=11.7cm,y=2.13cm]
+  \foreach \y in {-1,-0.5,0,0.5}{
+   \draw[gray!35] (0,\y) to (.5,\y);
+   \node[left] at (0,\y) {$\y$};
+  }
+  \draw[->] (0,-1.15) to (0,.79) node[above] {$10^3 K$};
+  \draw[->] (0,-1.15) to (.536,-1.15) node[right] {$n$};
+  \draw[gray] (0,0) to (.50,0);
+  \foreach \x in {0.1,0.2,0.3,0.4,0.5}{
+    \draw (\x,-1.15) to (\x,-1.19) node[below] {$\x$};
+  }
+  \draw[teal!85!black,densely dotted,thick] (.193011,-1.15) to (.193011,0);
+  \draw[blue!75!black,very thick] plot coordinates {
+(0.020000,0.4446489) (0.027500,0.4351445) (0.035000,0.4228071) (0.042500,0.4086014)
+(0.050000,0.3930430) (0.057500,0.3764441) (0.065000,0.3590101) (0.072500,0.3408845)
+(0.080000,0.3221723) (0.087500,0.3029530) (0.095000,0.2832886) (0.102500,0.2632285)
+(0.110000,0.2428130) (0.117500,0.2220753) (0.125000,0.2010434) (0.132500,0.1797410)
+(0.140000,0.1581886) (0.147500,0.1364038) (0.155000,0.1144021) (0.162500,0.0921970)
+(0.170000,0.0698008) (0.177500,0.0472242) (0.185000,0.0244769) (0.192500,0.0015676)
+(0.200000,-0.0214957) (0.207500,-0.0447058) (0.215000,-0.0680562) (0.222500,-0.0915407)
+(0.230000,-0.1151538) (0.237500,-0.1388904) (0.245000,-0.1627456) (0.252500,-0.1867151)
+(0.260000,-0.2107947) (0.267500,-0.2349806) (0.275000,-0.2592692) (0.282500,-0.2836571)
+(0.290000,-0.3081412) (0.297500,-0.3327184) (0.305000,-0.3573860) (0.312500,-0.3821413)
+(0.320000,-0.4069818) (0.327500,-0.4319051) (0.335000,-0.4569090) (0.342500,-0.4819913)
+(0.350000,-0.5071500) (0.357500,-0.5323832) (0.365000,-0.5576889) (0.372500,-0.5830655)
+(0.380000,-0.6085112) (0.387500,-0.6340244) (0.395000,-0.6596037) (0.402500,-0.6852474)
+(0.410000,-0.7109542) (0.417500,-0.7367227) (0.425000,-0.7625517) (0.432500,-0.7884397)
+(0.440000,-0.8143858) (0.447500,-0.8403885) (0.455000,-0.8664469) (0.462500,-0.8925599)
+(0.470000,-0.9187263) (0.477500,-0.9449453) (0.485000,-0.9712157) (0.492500,-0.9975367)
+(0.500000,-1.0239073)};
+  \draw[magenta!85!black,thick,dashed] plot coordinates {
+(0.020000,0.4918685) (0.027500,0.5021285) (0.035000,0.5101153) (0.042500,0.5166858)
+(0.050000,0.5222846) (0.057500,0.5271731) (0.065000,0.5315186) (0.072500,0.5354349)
+(0.080000,0.5390028) (0.087500,0.5422821) (0.095000,0.5453182) (0.102500,0.5481464)
+(0.110000,0.5507947) (0.117500,0.5532858) (0.125000,0.5556383) (0.132500,0.5578675)
+(0.140000,0.5599863) (0.147500,0.5620059) (0.155000,0.5639354) (0.162500,0.5657832)
+(0.170000,0.5675560) (0.177500,0.5692603) (0.185000,0.5709012) (0.192500,0.5724837)
+(0.200000,0.5740120) (0.207500,0.5754898) (0.215000,0.5769206) (0.222500,0.5783075)
+(0.230000,0.5796532) (0.237500,0.5809602) (0.245000,0.5822308) (0.252500,0.5834672)
+(0.260000,0.5846711) (0.267500,0.5858444) (0.275000,0.5869887) (0.282500,0.5881055)
+(0.290000,0.5891961) (0.297500,0.5902617) (0.305000,0.5913037) (0.312500,0.5923230)
+(0.320000,0.5933207) (0.327500,0.5942978) (0.335000,0.5952551) (0.342500,0.5961934)
+(0.350000,0.5971136) (0.357500,0.5980164) (0.365000,0.5989024) (0.372500,0.5997723)
+(0.380000,0.6006268) (0.387500,0.6014663) (0.395000,0.6022915) (0.402500,0.6031028)
+(0.410000,0.6039007) (0.417500,0.6046857) (0.425000,0.6054583) (0.432500,0.6062188)
+(0.440000,0.6069676) (0.447500,0.6077051) (0.455000,0.6084318) (0.462500,0.6091478)
+(0.470000,0.6098535) (0.477500,0.6105493) (0.485000,0.6112354) (0.492500,0.6119121)
+(0.500000,0.6125797)};
+  \fill[teal!80!black] (.193011,0) circle (2pt) node[above right] {$n_1$};
+ \end{scope}
+ \begin{scope}[shift={(8.04cm,0)},x=2cm,y=30cm]
+  \begin{scope}[shift={(1.7,-.9916667)}]
+   \foreach \y in {.92,.96,1.00,1.04}{
+     \draw[gray!35] (-1.70,\y) to (1.20412,\y);
+   }
+   \foreach \y/\t in {.92/0.92,.96/0.96,1/1,1.04/1.04}{
+     \node[left] at (-1.70,\y) {$\t$};
+   }
+   \draw[->] (-1.7,.91) to (-1.7,1.048) node[above] {$c/c_{\rm mf}$};
+   \draw[->] (-1.7,.91) to (1.42,.91) node[right] {$n$};
+   \draw[gray] (-1.70,1) to (1.20412,1);
+   \foreach \x/\t in {-1.69897/0.02,-1/0.1,0/1,1/10}{
+     \draw (\x,.91) to (\x,.907) node[below] {$\t$};
+   }
+   \draw[teal!85!black,densely dotted,thick] (.708285,.91) to (.708285,.993234);
+   \draw[teal!85!black,densely dotted,thick] (1.09691,.91) to (1.09691,.982819);
+   \draw[blue!75!black,very thick] plot coordinates {
+(-1.698970,0.9196058) (-1.668729,0.9205944) (-1.638489,0.9215861) (-1.608248,0.9225808)
+(-1.578008,0.9235786) (-1.547767,0.9245794) (-1.517527,0.9255832) (-1.487286,0.9265900)
+(-1.457046,0.9275999) (-1.426805,0.9286128) (-1.396565,0.9296286) (-1.366324,0.9306475)
+(-1.336084,0.9316693) (-1.305843,0.9326940) (-1.275603,0.9337216) (-1.245362,0.9347522)
+(-1.215122,0.9357855) (-1.184881,0.9368217) (-1.154641,0.9378607) (-1.124400,0.9389024)
+(-1.094160,0.9399468) (-1.063919,0.9409938) (-1.033679,0.9420433) (-1.003438,0.9430954)
+(-0.973198,0.9441499) (-0.942957,0.9452067) (-0.912716,0.9462658) (-0.882476,0.9473270)
+(-0.852235,0.9483902) (-0.821995,0.9494554) (-0.791754,0.9505223) (-0.761514,0.9515909)
+(-0.731273,0.9526610) (-0.701033,0.9537323) (-0.670792,0.9548048) (-0.640552,0.9558782)
+(-0.610311,0.9569523) (-0.580071,0.9580268) (-0.549830,0.9591015) (-0.519590,0.9601761)
+(-0.489349,0.9612503) (-0.459109,0.9623237) (-0.428868,0.9633960) (-0.398628,0.9644667)
+(-0.368387,0.9655355) (-0.338147,0.9666018) (-0.307906,0.9676652) (-0.277666,0.9687250)
+(-0.247425,0.9697808) (-0.217184,0.9708317) (-0.186944,0.9718772) (-0.156703,0.9729165)
+(-0.126463,0.9739487) (-0.096222,0.9749729) (-0.065982,0.9759881) (-0.035741,0.9769934)
+(-0.005501,0.9779875) (0.024740,0.9789693) (0.054980,0.9799374) (0.085221,0.9808904)
+(0.115461,0.9818267) (0.145702,0.9827447) (0.175942,0.9836425) (0.206183,0.9845182)
+(0.236423,0.9853698) (0.266664,0.9861950) (0.296904,0.9869913) (0.327145,0.9877561)
+(0.357385,0.9884866) (0.387626,0.9891798) (0.417866,0.9898325) (0.448107,0.9904411)
+(0.478347,0.9910020) (0.508588,0.9915111) (0.538829,0.9919641) (0.569069,0.9923565)
+(0.599310,0.9926834) (0.629550,0.9929395) (0.659791,0.9931194) (0.690031,0.9932171)
+(0.720272,0.9932264) (0.750512,0.9931405) (0.780753,0.9929526) (0.810993,0.9926553)
+(0.841234,0.9922406) (0.871474,0.9917005) (0.901715,0.9910265) (0.931955,0.9902095)
+(0.962196,0.9892405) (0.992436,0.9881097) (1.022677,0.9868074) (1.052917,0.9853234)
+(1.083158,0.9836476) (1.113398,0.9817694) (1.143639,0.9796785) (1.173879,0.9773644)
+(1.204120,0.9748170)};
+   \draw[magenta!85!black,thick,dashed] plot coordinates {
+(-1.698970,0.9196421) (-1.668729,0.9206337) (-1.638489,0.9216285) (-1.608248,0.9226266)
+(-1.578008,0.9236280) (-1.547767,0.9246328) (-1.517527,0.9256409) (-1.487286,0.9266524)
+(-1.457046,0.9276673) (-1.426805,0.9286855) (-1.396565,0.9297072) (-1.366324,0.9307324)
+(-1.336084,0.9317610) (-1.305843,0.9327931) (-1.275603,0.9338287) (-1.245362,0.9348679)
+(-1.215122,0.9359105) (-1.184881,0.9369568) (-1.154641,0.9380066) (-1.124400,0.9390601)
+(-1.094160,0.9401172) (-1.063919,0.9411779) (-1.033679,0.9422423) (-1.003438,0.9433104)
+(-0.973198,0.9443822) (-0.942957,0.9454577) (-0.912716,0.9465370) (-0.882476,0.9476201)
+(-0.852235,0.9487070) (-0.821995,0.9497977) (-0.791754,0.9508923) (-0.761514,0.9519907)
+(-0.731273,0.9530931) (-0.701033,0.9541993) (-0.670792,0.9553095) (-0.640552,0.9564237)
+(-0.610311,0.9575418) (-0.580071,0.9586640) (-0.549830,0.9597902) (-0.519590,0.9609204)
+(-0.489349,0.9620548) (-0.459109,0.9631932) (-0.428868,0.9643358) (-0.398628,0.9654826)
+(-0.368387,0.9666335) (-0.338147,0.9677887) (-0.307906,0.9689481) (-0.277666,0.9701118)
+(-0.247425,0.9712797) (-0.217184,0.9724520) (-0.186944,0.9736287) (-0.156703,0.9748097)
+(-0.126463,0.9759951) (-0.096222,0.9771849) (-0.065982,0.9783792) (-0.035741,0.9795780)
+(-0.005501,0.9807813) (0.024740,0.9819891) (0.054980,0.9832016) (0.085221,0.9844186)
+(0.115461,0.9856402) (0.145702,0.9868665) (0.175942,0.9880975) (0.206183,0.9893333)
+(0.236423,0.9905737) (0.266664,0.9918190) (0.296904,0.9930691) (0.327145,0.9943240)
+(0.357385,0.9955838) (0.387626,0.9968485) (0.417866,0.9981181) (0.448107,0.9993927)
+(0.478347,1.0006724) (0.508588,1.0019570) (0.538829,1.0032468) (0.569069,1.0045416)
+(0.599310,1.0058416) (0.629550,1.0071468) (0.659791,1.0084572) (0.690031,1.0097728)
+(0.720272,1.0110938) (0.750512,1.0124200) (0.780753,1.0137516) (0.810993,1.0150886)
+(0.841234,1.0164310) (0.871474,1.0177789) (0.901715,1.0191323) (0.931955,1.0204912)
+(0.962196,1.0218557) (0.992436,1.0232258) (1.022677,1.0246016) (1.052917,1.0259831)
+(1.083158,1.0273703) (1.113398,1.0287633) (1.143639,1.0301621) (1.173879,1.0315668)
+(1.204120,1.0329774)};
+   \fill[teal!80!black] (.708285,.993234) circle (2pt);
+   \node[teal!80!black,left] at (.708285,.968) {$n_{\rm max}$};
+   \fill[teal!80!black] (1.09691,.982819) circle (2pt);
+   \node[teal!80!black,right] at (1.09691,.95) {$n_b$};
+  \end{scope}
+ \end{scope}
+\end{tikzpicture}
+
+\small
+\begin{tikzpicture}[baseline=-.5ex]\draw[blue!75!black,very thick] (0,0) to (.83,0);\end{tikzpicture}
+\enspace variable width \qquad
+\begin{tikzpicture}[baseline=-.5ex]\draw[magenta!85!black,thick,dashed] (0,0) to (.83,0);\end{tikzpicture}
+\enspace fixed width \qquad $a_s=348a_0$
+
+\smallskip
+Density in atoms per square micrometer, on a logarithmic scale on the right.\\
+The marks indicate the inflection, the maximum of the speed ratio and the background.
+\end{center}
+
+Here are the results for the 3 scattering lengths, taking $a_0=0.05291772109$ nm. We give the center $w_m$ of a width interval of radius $10^{-9}$ containing the maximizer.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$a_s/a_0$ & $n_1\ (\mu{\rm m}^{-2})$ & $w_m$ & $n_{\rm max}\ (\mu{\rm m}^{-2})$ & $\max(c/c_{\rm mf})$\\
+\midrule
+328 & 0.18095 & 1.034305401 & 5.1063 & 0.99224\\
+348 & 0.19301 & 1.035648808 & 5.1084 & 0.99323\\
+368 & 0.20516 & 1.036990542 & 5.1092 & 0.99429\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Indeed $(c/c_{\rm mf})^2=AN/(LJ)$. Using 12 substitutions for $p$ as in Section 7, the program \texttt{peak.py} checks that
+\[
+ \Delta\log\left((c/c_{\rm mf})^2\right)=-\Delta\log L+\frac{\Delta N}{N}-\frac{\Delta J}{J}
+\]
+is positive at the left endpoint and negative at the right one. It verifies $J,N>0$ on each interval and encloses the last 2 columns to within half a unit of the last digit. Thus in all 3 examples $c<0.995\,c_{\rm mf}$ on the entire stable branch.
+
+How much does this matter for a sonic radius? Imagine a point at density $n_b$ where $|v|=0.99\,c_{\rm mf}$. The bound in the preceding proposition gives $c<0.987\,c_{\rm mf}$ throughout the parameter box. Hence the same point is subsonic for the constant coupling law and supersonic for the variable width law. For the middle row the Mach number $|v|/c$ is about $1.0073$.
+
+This comparison keeps the density and velocity profiles fixed. For a simple zero $r_h$ of $v+c$, a smooth perturbation $c+\varepsilon f$ moves it at the rate
+\[
+ r_h'(0)=-\frac{f(r_h)}{v'(r_h)+c'(r_h)}.
+\]
+Thus a speed correction of a given size has a larger effect at a shallower crossing. To estimate the shift in micrometers one needs the local slopes of the experimental profiles.
+
+\clearpage
+\section{The Mora-Castin correction}
+
+How much does the first inflection move if we retain the next term in the pressure? Mora and Castin~\cite{MC} computed this term for the homogeneous planar gas. In the notation of Section 1 their expansion gives a contribution $\kappa/L$ inside the pressure bracket, with $\kappa=8I/\pi$ and $I\simeq1.0005$. We keep the same prescription for the transverse width as in Section 1. This gives a way to vary the planar pressure while holding the transverse model fixed.
+
+Write $r=1/L$, with $L=Aw+\log(b/(w^2u))$ as before. Consider the family
+\[
+ P_R(u,w)=\frac{u^2}{2}\left(L+\frac12+R(r)\right),
+ \qquad R(r)=\kappa r+r^2\mathcal B(r).
+\]
+The Popov pressure corresponds to $R=0$. Retaining only the Mora-Castin correction amounts to taking $\mathcal B=0$. We will give explicit sufficient bounds on the derivatives of $\mathcal B$. We make no assumption that the unknown remainder of a microscopic calculation satisfies these bounds.
+
+\subsection*{The 2 effects of a pressure correction}
+
+We must change both the density law and the equation for the width. Indeed, put
+\[
+ f(r)=1+rR(r)+\tfrac12 r^3R'(r),\qquad
+ a(r)=\frac{1-r^2R'(r)}{f(r)},\qquad H=A-2/w .
+\]
+Then $x=\partial_u P_R$ and stationarity of $E_R=xG+xu-P_R$ at fixed $x$ give
+\[
+ x=\frac{u}{r}f(r),\qquad
+ 2G'(w)=uHr a(r).
+\]
+For example, if $R(r)=\kappa r$ the first equation reads
+\[
+ x=u\left(L+\frac{\kappa}{L}+\frac{\kappa}{2L^2}\right).
+\]
+The term $\kappa/(2L^2)$ comes from differentiating the logarithm. In the second equation the multiplicative change is $a(r)=1-2\kappa r^2+O(r^3)$. For $\kappa>0$ and small $r$ the correction raises the density at fixed $u,w$ and reduces the force driving transverse expansion.
+
+\begin{thm}\label{shift}
+Let $G,w_0,g$ be as in Theorem~\ref{first}, and suppose $\mathcal B$ is smooth near zero. Write $u_P,x_P$ for the first Popov inflection. On the stable branch near $w_0$ the corrected model has a unique inflection in a fixed small neighborhood of $A^2u=4g/3$ for all sufficiently large $A$. Its coordinates satisfy
+\[
+ \frac{u_R}{u_P}=1-\frac{2\kappa}{A^2w_0^2}+o(A^{-2}),\qquad
+ \frac{x_R}{x_P}=1-\frac{\kappa}{A^2w_0^2}+o(A^{-2}).
+\]
+In particular a positive $\kappa$ moves this inflection to a lower density.
+\end{thm}
+
+\begin{proof}
+Compare the 2 branches at the same $u$. Put
+\[
+ U=A^2u,\quad t=\left(Aw_0+\log\frac{b}{w_0^2u}\right)^{-1},
+ \quad \sigma=At,\quad \partial=u\frac{d}{du}.
+\]
+We work on a compact neighborhood of $U=4g/3$ in $(0,\infty)$. Here $t\to0$, $\sigma\to1/w_0$ and $u=Ut^2/\sigma^2$. The operator $\partial$ acts as
+\[
+ \partial=U\partial_U+t^2\partial_t+t\sigma\partial_\sigma .
+\]
+In particular Taylor remainders in $t$ with smooth coefficients in these variables keep their orders under any fixed number of applications of $\partial$.
+
+Set $w=w_0+t^2z$ and write $tL=1+t^2 C$ with
+\[
+ C=\sigma z-\frac2t\log(1+t^2 z/w_0).
+\]
+The stationary equation becomes
+\[
+ \frac{2G'(w_0+t^2z)}{t^2}
+ =\frac{U}{\sigma^2}\left(\sigma-\frac{2t}{w}\right)
+   \frac{a(t/(1+t^2 C))}{1+t^2 C}.
+\]
+At $t=0$ it reduces to $2gz=U/\sigma$. The implicit solution is smooth. The width Hessian divided by $x$ tends to $g$, since the derivative of $uHr a(r)$ in $w$ at fixed $x$ is $O(t^2)$ by the density equation. For the difference $\Delta$ between the corrected and Popov solutions we get
+\[
+ z_P=\frac{U}{2g\sigma}+O(t),\qquad
+ \Delta z=-2\kappa t^2 z_P+O(t^3).
+\]
+Put $X=\log x$ and $M=G(w)+u$. Expansion of $X=\log(u/t)+\log(1+t^2 C)+\log f(r)$ and $M$ gives
+\[
+ \Delta X=\log f(t)-\frac{2\kappa U}{g}t^4+O(t^5),\qquad
+ \frac{\Delta M}{u}=-\frac{\kappa U}{2g}t^4+O(t^5).
+\]
+Indeed $\Delta\log(1+t^2 C)$ contributes $-\kappa Ut^4/g$, and replacing $t$ by $r=t-t^3 C+O(t^5)$ in $\log f(t)$ contributes the same amount.
+
+Since $\partial X=1-t+O(t^2)$ and $\partial M/u=1+O(t^2)$, the branch is stable. As in Section 3, $c^2=\partial M/\partial X$. Taking the difference in
+\[
+ 2K=\frac1{\partial X}\partial \left(\frac1{\partial X}\partial \log\frac{\partial M}{\partial X}\right)
+\]
+and using $\partial \Delta X=O(t^3)$, $\partial^2\Delta X=O(t^4)$ gives
+\[
+ 2\Delta K=\partial^2\left(\frac{\partial \Delta M}{u}\right)-\partial^3\Delta X-\partial^2\Delta X+O(t^5)
+ =\kappa t^4\left(-6+\frac{3U}{g}\right)+O(t^5).
+\]
+Here $\partial^2\log f(t)=6\kappa t^4+O(t^5)$. By Theorem~\ref{first} and its proof, $K_P/t^2$ tends in $C^1$ to $1/2-3U/(8g)$. The corrected curvature divided by $t^2$ has the same limit. At the Popov zero the difference of these quotients is $-\kappa t^2+o(t^2)$. The mean value theorem gives $\log(u_R/u_P)=-2\kappa t^2+o(t^2)$, with $t$ evaluated at $u_P$. Finally $\partial X\to1$ and $\Delta X=\kappa t^2+O(t^3)$ give the density formula.
+\end{proof}
+
+\subsection*{A uniform bound at the cesium parameters}
+
+At finite $A$ we first enclose the inflection for a family of pressure remainders. We then compare the Popov and Mora-Castin truncations at the scattering lengths of Section 8.
+
+\begin{thm}\label{robust}
+Use the standing wave of Section 1 with $26\leq A\leq31$, $0.046\leq\delta\leq0.048$ and $0.10\leq b\leq0.12$. Suppose $0\leq\kappa\leq2.56$ and $\mathcal B\in C^5[0,0.036]$ satisfies
+\[
+ |\mathcal B^{(j)}(r)|\leq10j!\qquad (0\leq j\leq5).
+\]
+For each $0<u\leq0.006$ there is exactly one stationary width in $[1.011,1.016]$. This part of the branch is stable. On it $\log c$ as a function of $\log x$ has exactly one inflection, with
+\[
+ 0.087<x_R<0.120,\qquad 0.0024<u_R<0.0042 .
+\]
+The curvature has a simple downward crossing there.
+\end{thm}
+\begin{proof}
+We give the formulas and subdivision for the interval calculation in \texttt{corrections.py}. We use $\partial=d/d\log u$, as in Theorem~\ref{shift}. In the indicated width interval $0<r<0.036$. Let $S=G'-uHr a/2$ and set
+\[
+ T=a+ra',\qquad h=\partial_w S\big|_u
+ =G''-u\left(\frac{ra}{w^2}-\frac{H^2r^2 T}2\right),
+ \qquad Z=\frac{H(a+rT)}{2h}.
+\]
+Here primes on $a,f$ mean derivatives in $r$. The code verifies opposite signs of $S$ at the width endpoints, negative on the left, and $h>0$ throughout. This gives existence and uniqueness. Differentiating $S=0$ gives
+\[
+ \partial w=urZ,\qquad \partial r=r^2m,\qquad m=1-HurZ.
+\]
+Write $e=f'/f$. We have $f>0$, $1-re>0$ and $1-r(1-re)>0$. Thus $x$ increases with either $u$ or $w$ when the other is held fixed. Since $\partial_u S|_w=-hrZ<0$, the width Hessian $x\partial_w S|_x$ is positive.
+
+Put $V=\partial X$ and $Y=\partial M/u$, with $X=\log x$ and $M=G+u$. The preceding equations give
+\[
+ \begin{aligned}
+ V&=1-r+r^2v,& v&=e+(1-re)HuZ,\\
+ Y&=1+r^2y,& y&=uHaZ/2 .
+ \end{aligned}
+\]
+The checks give $Z,m,V,Y>0$, so $c^2=uY/V>0$. To avoid dividing by a quantity tending to zero, use
+\[
+ V_1=-m+2rmv+\partial v,\quad Y_1=2rmy+\partial y,\quad
+ F=\frac{Y_1}{Y}-\frac{V_1}{V}.
+\]
+Indeed $\partial V=r^2V_1$, $\partial Y=r^2Y_1$ and $\partial \log c^2=1+r^2F$. Hence the following expression has the sign of the curvature and is regular at $r=0$,
+\[
+ \mathcal C=\frac{2V^2K}{r^2}=2rmF+\partial F-(1+r^2F)\frac{V_1}{V}.
+\]
+
+We use truncated Taylor series in the increment of $\log u$ through degree 3. Starting with the constant terms for $w,r$, the equations for $\partial w,\partial r$ give each successive coefficient by division by its index. In the expressions for $a',e$ we need $\mathcal B,\mathcal B',\mathcal B''$. For each of these 3 functions we use the Taylor coefficients
+\[
+ \frac{\mathcal B^{(j+i)}(r)}{i!}\in
+ \left[-10\frac{(j+i)!}{i!},10\frac{(j+i)!}{i!}\right],
+ \qquad 0\le j\le2,\quad 0\le i\le3,
+\]
+in powers of the increment of $r$. Each coefficient is enclosed separately. This computes $\mathcal C$ and $\partial \mathcal C$ using only 5 derivatives of $\mathcal B$.
+
+Divide the $A$ interval into 40 equal parts and the $\kappa$ interval into 2. Keep the full $\delta,b$ intervals. Use 6 consecutive $u$ intervals of length $0.001$, enclosing $r$ on the first by $[0,0.033]$ and elsewhere by its defining formula. The outward bounds at 96 bits give
+\[
+ \begin{array}{c|c}
+ 0<u\le0.002 & \mathcal C>0.10\\
+ 0.002\le u\le0.006 & \partial \mathcal C<-0.44\\
+ u=0.006 & \mathcal C<-0.56
+ \end{array}
+\]
+so the crossing exists and is unique.
+
+Finally $x(0.001)<0.087<0.120<x(0.006)$. At either test density start with $0.001\le u\le0.006$ and the given width interval. Repeat the following step 6 times. Compute $r$ and substitute
+\[
+ u=\frac{xr}{f(r)},\qquad
+ w=\exp\left(\frac{\delta w^2+\log(1+w^3uHr a(r))}{4}\right).
+\]
+The second expression uses the updated $u$. Each substitution encloses the same solution. At $x=0.087$ we get $\mathcal C>0.046$ and at $x=0.120$ we get $\mathcal C<-0.016$. Both enclosures for $u$ lie inside $(0.0024,0.0042)$. Monotonicity of $x$ completes the proof.
+\end{proof}
+
+\subsection*{Size of the shift}
+
+With the inputs of Section 8, take $\mathcal B=0$ and compare $\kappa=0$ with $\kappa=8(1.0005)/\pi$. The entries are densities in atoms per square micrometer. The last column gives the change relative to the Popov value.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$a_s/a_0$ & Popov & Mora-Castin & Change\\
+\midrule
+328 & 0.180946 & 0.180628 & $-0.176\%$\\
+348 & 0.193011 & 0.192637 & $-0.194\%$\\
+368 & 0.205161 & 0.204725 & $-0.213\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code brackets each density by opposite curvature signs with $a_0=0.00005291772109\,\mu{\rm m}$ and the nominal inputs fixed. The digits resolve the model shift. The leading term $-\kappa/(A^2w_0^2)$ in Theorem~\ref{shift} gives $-0.278\%$, $-0.313\%$ and $-0.350\%$, overestimating its magnitude in each case.
+
+Theorem~\ref{robust} leaves open the behavior of the corrected model at the second density scale of Section 5.
+\subsection*{Why the fifth derivative matters}
+
+Could we preserve uniqueness by bounding just 4 derivatives? Even an arbitrarily small smooth perturbation in the $C^4$ norm can turn the single crossing into at least 3 curvature zeros.
+
+Start with $\mathcal B=0$ in Theorem~\ref{robust}. At the downward crossing $x_*$ write $r_*=r(x_*)$ and $u_*=u(x_*)$. We have $r'(x_*)>0$ since $\partial r=r^2m>0$ and $V>0$. Choose a smooth function $\chi$ supported in $(-1,1)$ and equal to one near zero. Add to $R$ the function
+\[
+ \lambda(r-r_*)^5\chi\left(\frac{r-r_*}{\varepsilon}\right).
+\]
+For fixed $\lambda$ this changes $\mathcal B$ by $O(\varepsilon)$ in $C^4$, since the support stays away from zero. The stable branch persists near $x_*$ by the implicit function theorem.
+
+To see the effect on $K$, let $\mathcal E_\lambda$ be the stationary value of $xG+xu-P_R$ after the perturbation. Differentiating in $\lambda$ gives just the explicit derivative, since both $u$ and $w$ are stationary variables. At $x_*$ their values and first derivatives are unchanged, since the perturbation vanishes to order 5. Thus
+\[
+ \mathcal E_\lambda(x)-\mathcal E_0(x)
+ =-\frac{\lambda}{2}u_*^2r'(x_*)^5(x-x_*)^5+O((x-x_*)^6).
+\]
+By $c^2=x\mathcal E''$ the curvature still vanishes at $x_*$, whereas
+\[
+ K_\lambda'(x_*)-K_0'(x_*)
+ =-\frac{30\lambda x_*^2u_*^2r'(x_*)^5}{\mathcal E_0''(x_*)}.
+\]
+Fix $\lambda<0$ large enough in absolute value to make the crossing upward. At fixed nearby points on opposite sides the original signs persist for small $\varepsilon$. There must be a further zero on each side. This example explains why control of the error in the pressure must be considered separately from control of its derivatives.
+
+\begin{question}
+For a dilute three-dimensional Bose gas confined to one transverse well, can one derive an expansion of the compressibility, with $2$ logarithmic density derivatives controlled, on the scale $x\asymp A^{-1}$? In harmonic confinement does this give the coefficient of Theorem~\ref{profile}?
+\end{question}
+
+The question concerns equilibrium. Spontaneous phonon emission across an acoustic horizon would require a dynamical analysis of correlations in the flowing gas.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.8pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{AL} Astra and Lynx, Sound speed in a Lieb-Liniger gas of rubidium atoms, \href{https://doi.org/10.5281/zenodo.25500995}{zenodo:25500995} (2026).
+
+\bibitem{Bal} R. Balbinot, A. Fabbri, S. Fagnocchi, A. Recati and I. Carusotto, Nonlocal density correlations as a signature of Hawking radiation from acoustic black holes, \emph{Phys. Rev. A} \textbf{78} (2008), 021603(R).
+
+\bibitem{FH} D.S. Fisher and P.C. Hohenberg, Dilute Bose gas in two dimensions, \emph{Phys. Rev. B} \textbf{37} (1988), 4936-4943.
+
+\bibitem{FG} S. Fournais, T. Girardot, L. Junge, L. Morin and M. Olivieri, The ground state energy of a two-dimensional Bose gas, \emph{Comm. Math. Phys.} \textbf{405} (2024), 59.
+
+\bibitem{H} S.W. Hawking, Particle creation by black holes, \emph{Comm. Math. Phys.} \textbf{43} (1975), 199-220.
+
+\bibitem{Ilg} T. Ilg, J. Kumlin, L. Santos, D.S. Petrov and H.P. B\"uchler, Dimensional crossover for the beyond-mean-field correction in Bose gases, \emph{Phys. Rev. A} \textbf{98} (2018), 051604(R).
+
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281-1292.
+
+\bibitem{K} V.I. Kolobov, K. Golubkov, J.R. Mu\~noz de Nova and J. Steinhauer, Observation of stationary spontaneous Hawking radiation and the time evolution of an analogue black hole, \emph{Nature Phys.} \textbf{17} (2021), 362-367.
+
+\bibitem{Lahav} O. Lahav, A. Itah, A. Blumkin, C. Gordon, S. Rinott, A. Zayats and J. Steinhauer, Realization of a sonic black hole analog in a Bose-Einstein condensate, \emph{Phys. Rev. Lett.} \textbf{105} (2010), 240401.
+
+\bibitem{LY} E.H. Lieb and J. Yngvason, The ground state energy of a dilute two-dimensional Bose gas, \emph{J. Stat. Phys.} \textbf{103} (2001), 509-526.
+
+\bibitem{MC} C. Mora and Y. Castin, Ground state energy of the two-dimensional weakly interacting Bose gas: first correction beyond Bogoliubov theory, \emph{Phys. Rev. Lett.} \textbf{102} (2009), 180404.
+
+\bibitem{N} J.R. Mu\~noz de Nova, K. Golubkov, V.I. Kolobov and J. Steinhauer, Observation of thermal Hawking radiation and its temperature in an analogue black hole, \emph{Nature} \textbf{569} (2019), 688-691.
+
+\bibitem{NK} D.R. Nelson and J.M. Kosterlitz, Universal jump in the superfluid density of two-dimensional superfluids, \emph{Phys. Rev. Lett.} \textbf{39} (1977), 1201-1205.
+
+\bibitem{PHS} D.S. Petrov, M. Holzmann and G.V. Shlyapnikov, Bose-Einstein condensation in quasi-2D trapped gases, \emph{Phys. Rev. Lett.} \textbf{84} (2000), 2551-2555.
+
+\bibitem{PS} D.S. Petrov and G.V. Shlyapnikov, Interatomic collisions in a tightly confined Bose gas, \emph{Phys. Rev. A} \textbf{64} (2001), 012706.
+
+\bibitem{Pop} V.N. Popov, On the theory of the superfluidity of two- and one-dimensional Bose systems, \emph{Theoret. Math. Phys.} \textbf{11} (1972), 565-573.
+
+\bibitem{PO} L. Pricoupenko and M. Olshanii, Stability of the two-dimensional Bose gases in the resonant regime, \emph{J. Phys. B} \textbf{40} (2007), 2065-2074.
+
+\bibitem{PRS} N. Prokof'ev, O. Ruebenacker and B. Svistunov, Critical point of a weakly interacting two-dimensional Bose gas, \emph{Phys. Rev. Lett.} \textbf{87} (2001), 270402.
+
+\bibitem{SPR} L. Salasnich, A. Parola and L. Reatto, Effective wave equations for the dynamics of cigar-shaped and disk-shaped Bose condensates, \emph{Phys. Rev. A} \textbf{65} (2002), 043614.
+
+\bibitem{Sch} M. Schick, Two-dimensional system of hard-core bosons, \emph{Phys. Rev. A} \textbf{3} (1971), 1067-1073.
+
+\bibitem{SY} K. Schnee and J. Yngvason, Bosons in disc-shaped traps: from 3D to 2D, \emph{Comm. Math. Phys.} \textbf{269} (2007), 659-691.
+
+\bibitem{S} J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, \emph{Nature Phys.} \textbf{12} (2016), 959-965.
+
+\bibitem{TC} A.B. Tacla and C.M. Caves, Entanglement-based perturbation theory for highly anisotropic Bose-Einstein condensates, \emph{Phys. Rev. A} \textbf{84} (2011), 053606.
+
+\bibitem{trap} H. Tamura, C.-A. Chen and C.-L. Hung, Observation of self-patterned defect formation in atomic superfluids - from ring dark solitons to vortex dipole necklaces, \emph{Phys. Rev. X} \textbf{13} (2023), 031029.
+
+\bibitem{horizon} H. Tamura, S. Khlebnikov, C.-A. Chen and C.-L. Hung, Observation of self-oscillating supersonic flow across an acoustic horizon in two dimensions, \emph{Phys. Rev. A} \textbf{112} (2025), L031301.
+
+\bibitem{U} W.G. Unruh, Experimental black-hole evaporation?, \emph{Phys. Rev. Lett.} \textbf{46} (1981), 1351-1353.
+
+\end{thebibliography}
+\end{document}
+
